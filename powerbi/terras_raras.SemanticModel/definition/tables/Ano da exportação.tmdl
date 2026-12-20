@@ -1,0 +1,21 @@
+/// Anos do Comex Stat, sempre de janeiro a novembro. Filtra as duas tabelas de exportação e Comércio por produto.
+table 'Ano da exportação'
+	lineageTag: c8803ef3-cebc-4689-8e7b-d021212cb1f3
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: bfd78cf1-3623-41ea-841f-f5d69f56c377
+		summarizeBy: none
+		sourceColumn: Ano
+
+	partition 'Ano da exportação' = m
+		mode: import
+		source =
+				let
+				    Anos = List.Sort(List.Distinct(List.Combine({#"Exportação por país"[Ano], #"Exportação por UF"[Ano]}))),
+				    Tabela = Table.FromList(Anos, Splitter.SplitByNothing(), {"Ano"}),
+				    Tipos = Table.TransformColumnTypes(Tabela, {{"Ano", Int64.Type}})
+				in
+				    Tipos
+

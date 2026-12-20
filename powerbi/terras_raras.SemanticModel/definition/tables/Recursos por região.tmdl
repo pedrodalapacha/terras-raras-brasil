@@ -1,0 +1,108 @@
+/// Reservas, recursos, potencial e ocorrências por depósito, como cada publicação registra (SGB, ANM e USGS). Os valores nunca se somam: mudam a categoria, a unidade e a base. Usar só em tabela, com essas colunas à vista.
+table 'Recursos por região'
+	lineageTag: 041571e8-742e-4242-8156-aa886091a7c9
+
+	column Região
+		dataType: string
+		lineageTag: fcf978ab-785e-4716-936d-5d94758846a7
+		summarizeBy: none
+		sourceColumn: Região
+
+	column UF
+		dataType: string
+		lineageTag: 65c2e661-c8fa-4229-9c77-ebdbbccd2e8b
+		summarizeBy: none
+		sourceColumn: UF
+
+	column 'Tipo de depósito'
+		dataType: string
+		lineageTag: b57c259a-4f18-494a-ab67-f692e4d19f52
+		summarizeBy: none
+		sourceColumn: Tipo de depósito
+
+	/// reserva, recurso medido, recurso sem classe definida, potencial ou ocorrência. São coisas diferentes.
+	column Categoria
+		dataType: string
+		lineageTag: 0cb1dc4a-d0cb-4eaa-adf1-30ed106a2d98
+		summarizeBy: none
+		sourceColumn: Categoria
+
+	column 'Termo na fonte'
+		dataType: string
+		lineageTag: a67c1651-7b05-490f-864b-3e6adb040773
+		summarizeBy: none
+		sourceColumn: Termo na fonte
+
+	/// Ler junto com Unidade e Base. Nunca somar.
+	column Valor
+		dataType: double
+		formatString: #,##0.##
+		lineageTag: cf99833d-20b4-4d0c-b628-a297b8dc484a
+		summarizeBy: none
+		sourceColumn: Valor
+
+	column Unidade
+		dataType: string
+		lineageTag: d9128392-8f32-43d5-8e9a-599c606e137a
+		summarizeBy: none
+		sourceColumn: Unidade
+
+	/// O que o valor mede: óxido contido, minério ou monazita.
+	column Base
+		dataType: string
+		lineageTag: e0e17b8c-d649-41c6-8e6a-e63ac381e9f7
+		summarizeBy: none
+		sourceColumn: Base
+
+	column 'Teor (%)'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 0775aa25-72a2-4920-bb1f-7ef4568529cf
+		summarizeBy: none
+		sourceColumn: Teor (%)
+
+	column 'Ano da fonte'
+		dataType: int64
+		formatString: 0
+		lineageTag: 379e9581-72ff-448e-9f74-657e57436767
+		summarizeBy: none
+		sourceColumn: Ano da fonte
+
+	column Fonte
+		dataType: string
+		lineageTag: a4cd62e8-b41b-46d1-97ec-8e0377a6380d
+		summarizeBy: none
+		sourceColumn: Fonte
+
+	column 'Página do PDF'
+		dataType: string
+		lineageTag: ab473014-2d0a-4f79-aa02-02dc9eebef7a
+		summarizeBy: none
+		sourceColumn: Página do PDF
+
+	column Link
+		dataType: string
+		lineageTag: 16a8799e-2368-4b6c-88d7-69e3cc2d8e0c
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Link
+
+	column Observação
+		dataType: string
+		lineageTag: 204c3463-b521-4ea3-a0a4-dbfc71742187
+		summarizeBy: none
+		sourceColumn: Observação
+
+	partition 'Recursos por região' = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "c7_06_regioes_recursos.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Nomes = Table.RenameColumns(Table.SelectColumns(Cabecalho, {"provincia", "uf", "tipo_de_deposito", "categoria", "termo_na_fonte", "valor", "unidade", "base", "teor_pct", "ano", "fonte", "pagina_pdf", "link", "observacao"}), {{"provincia", "Região"}, {"uf", "UF"}, {"tipo_de_deposito", "Tipo de depósito"}, {"categoria", "Categoria"}, {"termo_na_fonte", "Termo na fonte"}, {"valor", "Valor"}, {"unidade", "Unidade"}, {"base", "Base"}, {"teor_pct", "Teor (%)"}, {"ano", "Ano da fonte"}, {"fonte", "Fonte"}, {"pagina_pdf", "Página do PDF"}, {"link", "Link"}, {"observacao", "Observação"}}),
+				    // célula vazia é "não informado", e não zero
+				    Vazios = Table.ReplaceValue(Nomes, "", null, Replacer.ReplaceValue, Table.ColumnNames(Nomes)),
+				    Tipos = Table.TransformColumnTypes(Vazios, {{"Região", type text}, {"UF", type text}, {"Tipo de depósito", type text}, {"Categoria", type text}, {"Termo na fonte", type text}, {"Valor", type number}, {"Unidade", type text}, {"Base", type text}, {"Teor (%)", type number}, {"Ano da fonte", Int64.Type}, {"Fonte", type text}, {"Página do PDF", type text}, {"Link", type text}, {"Observação", type text}}, "en-US")
+				in
+				    Tipos
+

@@ -1,0 +1,39 @@
+/// Os 69 alvarás vencidos sem relatório, saída nem prorrogação pendente, por tempo de vencido.
+table 'Tempo de vencido'
+	lineageTag: f25bf403-3396-4361-a506-d135483eaac9
+
+	column 'Vencido há'
+		dataType: string
+		lineageTag: c069ffc9-d790-4e35-97d1-2624a5785e90
+		summarizeBy: none
+		sourceColumn: Vencido há
+		sortByColumn: 'Ordem do tempo'
+
+	column Processos
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 8f22648c-61be-4028-960d-91625c06fe7e
+		summarizeBy: none
+		sourceColumn: Processos
+
+	column 'Ordem do tempo'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 6ec2644a-4167-4b9e-b1b1-5b75fba5a746
+		summarizeBy: none
+		sourceColumn: Ordem do tempo
+
+	partition 'Tempo de vencido' = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "c3_09_alvara_vencido_faixas.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Nomes = Table.RenameColumns(Table.SelectColumns(Cabecalho, {"vencido_ha", "processos"}), {{"vencido_ha", "Vencido há"}, {"processos", "Processos"}}),
+				    ComOrdem = Table.AddIndexColumn(Nomes, "Ordem do tempo", 1, 1),
+				    Tipos = Table.TransformColumnTypes(ComOrdem, {{"Vencido há", type text}, {"Processos", Int64.Type}, {"Ordem do tempo", Int64.Type}}, "en-US")
+				in
+				    Tipos
+

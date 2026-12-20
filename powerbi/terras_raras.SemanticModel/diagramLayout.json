@@ -1,0 +1,322 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 2102.5369986026253,
+            "y": 245.31969849993231
+          },
+          "nodeIndex": "Medidas",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2386.5369986026253,
+            "y": 319.31969849993231
+          },
+          "nodeIndex": "Alvará vencido",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1297.6052611312987,
+            "y": 240.03547536940215
+          },
+          "nodeIndex": "Ano da exportação",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2670.5369986026253,
+            "y": 331.31969849993231
+          },
+          "nodeIndex": "Bioma",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 283.63399849253108,
+            "y": 540.28158412555717
+          },
+          "nodeIndex": "Coincidência",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1297.5769758886659,
+            "y": 396.01914002768945
+          },
+          "nodeIndex": "Comércio por produto",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2954.5369986026253,
+            "y": 259.31969849993231
+          },
+          "nodeIndex": "Desfechos",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1583.1124146041941,
+            "y": -5.379743027824702
+          },
+          "nodeIndex": "Exportação por país",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1868.5369986026253,
+            "y": 292.07573044889529
+          },
+          "nodeIndex": "Exportação por UF",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 377.78485674507044,
+            "y": 311.86010853180989
+          },
+          "nodeIndex": "Faixa do ano",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 311.17675706043156,
+            "y": 132.436206993955
+          },
+          "nodeIndex": "Fase",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 951.186065970106,
+            "y": 438.27976449285114
+          },
+          "nodeIndex": "Localização",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3238.5369986026253,
+            "y": 307.31969849993231
+          },
+          "nodeIndex": "Números publicados",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3522.5369986026253,
+            "y": 271.31969849993231
+          },
+          "nodeIndex": "Países",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 664.09877327414756,
+            "y": 251.50924583602273
+          },
+          "nodeIndex": "Processos",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3806.5369986026253,
+            "y": 247.31969849993231
+          },
+          "nodeIndex": "Processos por município",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4090.5369986026253,
+            "y": 259.31969849993231
+          },
+          "nodeIndex": "Processos por UF",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1868.4464687430609,
+            "y": 87.896471026329152
+          },
+          "nodeIndex": "Produto exportado",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 312.24113232054452
+          },
+          "nodeIndex": "Protegidos",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4374.5369986026253,
+            "y": 245.31969849993231
+          },
+          "nodeIndex": "Recursos por região",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 664.18739381562148,
+            "y": 612.63939699986463
+          },
+          "nodeIndex": "Substância",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4658.5369986026253,
+            "y": 319.31969849993231
+          },
+          "nodeIndex": "Tempo de vencido",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 726.55121591637771,
+            "y": -50
+          },
+          "nodeIndex": "Titular",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4942.5369986026253,
+            "y": 259.31969849993231
+          },
+          "nodeIndex": "Totais de território e cobertura",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5226.5369986026253,
+            "y": 319.31969849993231
+          },
+          "nodeIndex": "Visão geral",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

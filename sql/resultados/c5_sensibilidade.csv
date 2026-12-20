@@ -1,0 +1,40 @@
+recorte,tolerancia_m,sobrepõe,até 5 km,de 5 a 10 km,mais de 10 km
+UC APA,0,235,262,260,3619
+UC APA,50,234,263,260,3619
+UC APA,100,231,266,260,3619
+UC proteção integral,0,60,262,284,3770
+UC proteção integral,50,16,306,284,3770
+UC proteção integral,100,14,308,284,3770
+UC uso sustentável (sem APA e RPPN),0,91,78,80,4127
+UC uso sustentável (sem APA e RPPN),50,85,84,80,4127
+UC uso sustentável (sem APA e RPPN),100,83,86,80,4127
+UC RPPN,0,29,145,249,3953
+UC RPPN,50,16,158,249,3953
+UC RPPN,100,14,160,249,3953
+Quilombo em regularização,0,23,66,63,4224
+Quilombo em regularização,50,22,67,63,4224
+Quilombo em regularização,100,19,70,63,4224
+Quilombo titulado,0,33,13,16,4314
+Quilombo titulado,50,32,14,16,4314
+Quilombo titulado,100,32,14,16,4314
+Quilombo outros ou sem fase,0,1,4,4,4367
+Quilombo outros ou sem fase,50,1,4,4,4367
+Quilombo outros ou sem fase,100,1,4,4,4367
+Total TI,0,17,40,86,4233
+Total TI,50,4,53,86,4233
+Total TI,100,4,53,86,4233
+Total UC,0,384,551,564,2877
+Total UC,50,335,600,564,2877
+Total UC,100,327,608,564,2877
+Total Quilombo,0,54,70,68,4184
+Total Quilombo,50,53,71,68,4184
+Total Quilombo,100,51,73,68,4184
+"Total TI, UC de proteção integral ou quilombo",0,124,341,401,3510
+"Total TI, UC de proteção integral ou quilombo",50,72,393,401,3510
+"Total TI, UC de proteção integral ou quilombo",100,69,396,401,3510
+"Total qualquer território, sem APA",0,238,499,603,3036
+"Total qualquer território, sem APA",50,172,565,603,3036
+"Total qualquer território, sem APA",100,165,572,603,3036
+Total qualquer território,0,439,610,648,2679
+Total qualquer território,50,382,667,648,2679
+Total qualquer território,100,373,676,648,2679

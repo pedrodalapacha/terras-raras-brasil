@@ -1,0 +1,62 @@
+relationship 'Processos - Fase'
+	fromColumn: Processos.'Fase agrupada'
+	toColumn: Fase.'Fase agrupada'
+
+relationship 'Protegidos - Fase'
+	fromColumn: Protegidos.'Fase agrupada'
+	toColumn: Fase.'Fase agrupada'
+
+relationship 'Processos - Faixa do ano'
+	fromColumn: Processos.'Faixa do ano de protocolo'
+	toColumn: 'Faixa do ano'.'Faixa do ano de protocolo'
+
+relationship 'Protegidos - Faixa do ano'
+	fromColumn: Protegidos.'Faixa do ano de protocolo'
+	toColumn: 'Faixa do ano'.'Faixa do ano de protocolo'
+
+relationship 'Processos - Coincidência'
+	fromColumn: Processos.'Coincide com algum território'
+	toColumn: Coincidência.'Coincide com algum território'
+
+relationship 'Protegidos - Coincidência'
+	fromColumn: Protegidos.'Coincide com algum território'
+	toColumn: Coincidência.'Coincide com algum território'
+
+relationship 'Processos - Titular'
+	fromColumn: Processos.'Raiz do CNPJ ou código'
+	toColumn: Titular.'Raiz do CNPJ ou código'
+
+relationship 'Localização - Processos'
+	crossFilteringBehavior: bothDirections
+	fromColumn: Localização.Processo
+	toColumn: Processos.Processo
+
+relationship 'Substância - Processos'
+	crossFilteringBehavior: bothDirections
+	fromColumn: Substância.Processo
+	toColumn: Processos.Processo
+
+relationship 'Exportação por país - Produto exportado'
+	fromColumn: 'Exportação por país'.NCM
+	toColumn: 'Produto exportado'.NCM
+
+relationship 'Exportação por UF - Produto exportado'
+	fromColumn: 'Exportação por UF'.NCM
+	toColumn: 'Produto exportado'.NCM
+
+relationship 'Exportação por país - Ano da exportação'
+	fromColumn: 'Exportação por país'.Ano
+	toColumn: 'Ano da exportação'.Ano
+
+relationship 'Exportação por UF - Ano da exportação'
+	fromColumn: 'Exportação por UF'.Ano
+	toColumn: 'Ano da exportação'.Ano
+
+relationship 'Comércio por produto - Produto exportado'
+	fromColumn: 'Comércio por produto'.NCM
+	toColumn: 'Produto exportado'.NCM
+
+relationship 'Comércio por produto - Ano da exportação'
+	fromColumn: 'Comércio por produto'.Ano
+	toColumn: 'Ano da exportação'.Ano
+

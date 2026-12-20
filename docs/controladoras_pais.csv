@@ -1,0 +1,17 @@
+medida,pais,categoria,raizes,processos,concessoes_lavra,pct_processos_pj,pct_concessoes_pj
+pais_registro,controladora desconhecida,controladora desconhecida,411,2697,15,70.4,53.6
+pais_registro,Austrália,estrangeira,10,659,1,17.2,3.6
+pais_registro,Estados Unidos,estrangeira,2,284,7,7.4,25.0
+pais_registro,Ilhas Marshall,estrangeira,1,71,0,1.9,0.0
+pais_registro,Brasil,brasileira (ente público),3,66,4,1.7,14.3
+pais_registro,Canadá,estrangeira,2,44,0,1.1,0.0
+pais_registro,não se aplica,não se aplica,2,6,1,0.2,3.6
+pais_registro,Países Baixos,estrangeira,1,5,0,0.1,0.0
+pais_sede,controladora desconhecida,controladora desconhecida,411,2697,15,70.4,53.6
+pais_sede,Austrália,estrangeira,10,659,1,17.2,3.6
+pais_sede,Estados Unidos,estrangeira,3,288,7,7.5,25.0
+pais_sede,Brasil,privada com sede no Brasil,1,71,0,1.9,0.0
+pais_sede,Brasil,brasileira (ente público),3,66,4,1.7,14.3
+pais_sede,Peru,estrangeira,1,40,0,1.0,0.0
+pais_sede,não se aplica,não se aplica,2,6,1,0.2,3.6
+pais_sede,Áustria,estrangeira,1,5,0,0.1,0.0

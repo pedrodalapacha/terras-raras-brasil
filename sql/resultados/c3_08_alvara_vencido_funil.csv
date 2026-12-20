@@ -1,0 +1,9 @@
+item,processos,pct_da_fase
+Ativos em autorização de pesquisa,3517,100.0
+Sem data de vencimento no SCM,3,0.1
+Alvará vigente em 15/12/2026,2850,81.0
+Alvará vencido,664,18.9
+  - com relatório final entregue ou decidido,301,8.6
+"  - sem relatório, com saída registrada",86,2.4
+"  - sem relatório nem saída, com prorrogação pendente",208,5.9
+"  = vencido sem relatório, saída nem prorrogação pendente",69,2.0

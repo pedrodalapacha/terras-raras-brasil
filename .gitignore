@@ -1,0 +1,13 @@
+# Dados brutos e derivados ficam fora do Git (refazer com src/)
+data/
+# Ambiente
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+# Power BI: o .pbix vai como Release no GitHub, não no repositório (hook bloqueia)
+*.pbix
+*.abf
+# Arquivos locais do projeto .pbip (cache e configurações da máquina)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+.env

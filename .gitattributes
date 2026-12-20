@@ -1,0 +1,2 @@
+# Scripts sh precisam de LF, inclusive no Windows
+* text=auto eol=lf

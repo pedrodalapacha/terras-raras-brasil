@@ -1,0 +1,105 @@
+/// Exportação e importação de janeiro a novembro de cada ano, por produto, com o principal país e a principal UF (Comex Stat/MDIC). Peso do produto, não do teor de terras raras. Não somar produtos nem fluxos.
+table 'Comércio por produto'
+	lineageTag: 6c4a1ac8-c751-481a-9669-2ed0689223f3
+
+	/// exportação ou importação.
+	column Fluxo
+		dataType: string
+		lineageTag: 23eb855d-60d9-4738-92f4-f7dd59bc9c39
+		summarizeBy: none
+		sourceColumn: Fluxo
+
+	column NCM
+		dataType: string
+		isHidden
+		lineageTag: 9e00d299-5834-4c24-bef5-46698edcb564
+		summarizeBy: none
+		sourceColumn: NCM
+
+	column Ano
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 96fe8adb-987a-4456-94ab-ebf286271120
+		summarizeBy: none
+		sourceColumn: Ano
+
+	column Toneladas
+		dataType: double
+		isHidden
+		formatString: #,##0.0
+		lineageTag: 91bf15b7-be1a-434b-8931-d474bfac3f5b
+		summarizeBy: none
+		sourceColumn: Toneladas
+
+	column 'Valor FOB (US$)'
+		dataType: double
+		isHidden
+		formatString: #,##0
+		lineageTag: d8ecef46-5f3c-4e7c-b94e-97b1f62c0d57
+		summarizeBy: none
+		sourceColumn: Valor FOB (US$)
+
+	/// Em branco quando o período tem menos de 1 t.
+	column 'US$ por tonelada'
+		dataType: double
+		isHidden
+		formatString: #,##0
+		lineageTag: a7f29907-1582-40dc-a648-779b9e04902f
+		summarizeBy: none
+		sourceColumn: US$ por tonelada
+
+	/// Destino principal na exportação e origem principal na importação, pelo peso.
+	column 'País principal'
+		dataType: string
+		lineageTag: ae2f765f-77b6-4cee-86ce-e54a127213d2
+		summarizeBy: none
+		sourceColumn: País principal
+
+	column 'Peso do país principal (%)'
+		dataType: double
+		isHidden
+		formatString: 0.0
+		lineageTag: 5a5b3168-27d1-419c-a95a-7559fd709511
+		summarizeBy: none
+		sourceColumn: Peso do país principal (%)
+
+	column 'UF principal'
+		dataType: string
+		lineageTag: c12b1bc3-83d5-4708-a0fa-6ff4acc902af
+		summarizeBy: none
+		sourceColumn: UF principal
+
+	column 'Peso da UF principal (%)'
+		dataType: double
+		isHidden
+		formatString: 0.0
+		lineageTag: 6600b362-3ecc-49c6-b227-17ece06494b8
+		summarizeBy: none
+		sourceColumn: Peso da UF principal (%)
+
+	column Observação
+		dataType: string
+		lineageTag: 93150b78-d72f-4597-b33c-39c3ea0264da
+		summarizeBy: none
+		sourceColumn: Observação
+
+	column Fonte
+		dataType: string
+		lineageTag: b0f11590-3cf8-4ff2-ad06-14da5e058def
+		summarizeBy: none
+		sourceColumn: Fonte
+
+	partition 'Comércio por produto' = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "c7_02_exportacao_valor.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Nomes = Table.RenameColumns(Table.SelectColumns(Cabecalho, {"fluxo", "ncm", "ano", "toneladas", "fob_usd", "usd_por_t", "pais_principal", "pct_peso_pais_principal", "uf_principal", "pct_peso_uf_principal", "observacao", "fonte"}), {{"fluxo", "Fluxo"}, {"ncm", "NCM"}, {"ano", "Ano"}, {"toneladas", "Toneladas"}, {"fob_usd", "Valor FOB (US$)"}, {"usd_por_t", "US$ por tonelada"}, {"pais_principal", "País principal"}, {"pct_peso_pais_principal", "Peso do país principal (%)"}, {"uf_principal", "UF principal"}, {"pct_peso_uf_principal", "Peso da UF principal (%)"}, {"observacao", "Observação"}, {"fonte", "Fonte"}}),
+				    // célula vazia é "não informado", e não zero
+				    Vazios = Table.ReplaceValue(Nomes, "", null, Replacer.ReplaceValue, Table.ColumnNames(Nomes)),
+				    Tipos = Table.TransformColumnTypes(Vazios, {{"Fluxo", type text}, {"NCM", type text}, {"Ano", Int64.Type}, {"Toneladas", type number}, {"Valor FOB (US$)", type number}, {"US$ por tonelada", type number}, {"País principal", type text}, {"Peso do país principal (%)", type number}, {"UF principal", type text}, {"Peso da UF principal (%)", type number}, {"Observação", type text}, {"Fonte", type text}}, "en-US")
+				in
+				    Tipos
+

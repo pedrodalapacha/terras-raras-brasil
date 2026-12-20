@@ -1,0 +1,5 @@
+cenario,processos,pct_da_fase
+Regra do projeto,69,2.0
+Renúncia ou desistência só conta depois de confirmada pela ANM,80,2.3
+Pedido de prorrogação só conta se feito até 60 dias antes do vencimento,80,2.3
+Os dois critérios juntos,91,2.6

@@ -1,0 +1,66 @@
+/// Produção e reservas de terras raras por país, em toneladas de óxidos (USGS 2026), com uma linha à parte para o Brasil na ANM. Reserva não é recurso, potencial nem processo. Só as linhas "país" se comparam entre si.
+table Países
+	lineageTag: 13972a72-b1a0-4bb1-9cea-84b54ffe54b7
+
+	/// país, outros, total ou Brasil (ANM). No gráfico de países, filtrar por "país".
+	column 'Tipo de linha'
+		dataType: string
+		lineageTag: 2d0eb7d0-7a36-422a-b5db-3f418299677f
+		summarizeBy: none
+		sourceColumn: Tipo de linha
+
+	column País
+		dataType: string
+		lineageTag: 7861b48c-0ee5-42c0-92d7-cf7a3bc8d64c
+		summarizeBy: none
+		sourceColumn: País
+
+	column 'Produção 2024 (t)'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 780a3f80-294b-460e-a693-a77d5ebf2a6f
+		summarizeBy: none
+		sourceColumn: Produção 2024 (t)
+
+	column 'Produção 2025 (t)'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: e33f4ac9-c2d7-4d42-b02f-31dd8ae07932
+		summarizeBy: none
+		sourceColumn: Produção 2025 (t)
+
+	column 'Reservas informadas (t)'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 817765fa-c3eb-48f2-b11f-6efe1c11443f
+		summarizeBy: none
+		sourceColumn: Reservas informadas (t)
+
+	column Observação
+		dataType: string
+		lineageTag: 42e21c19-e286-4be6-acfd-4ede9864d197
+		summarizeBy: none
+		sourceColumn: Observação
+
+	column Fonte
+		dataType: string
+		lineageTag: 3c28b7bb-624a-4c9d-be38-f113deb30edf
+		summarizeBy: none
+		sourceColumn: Fonte
+
+	partition Países = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "c7_01_reservas_producao_pais.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Nomes = Table.RenameColumns(Table.SelectColumns(Cabecalho, {"tipo_linha", "pais", "producao_2024_t", "producao_2025_t_estimada", "reservas_t", "observacao", "fonte"}), {{"tipo_linha", "Tipo de linha"}, {"pais", "País"}, {"producao_2024_t", "Produção 2024 (t)"}, {"producao_2025_t_estimada", "Produção 2025 (t)"}, {"reservas_t", "Reservas informadas (t)"}, {"observacao", "Observação"}, {"fonte", "Fonte"}}),
+				    // célula vazia é "não informado", e não zero
+				    Vazios = Table.ReplaceValue(Nomes, "", null, Replacer.ReplaceValue, Table.ColumnNames(Nomes)),
+				    Tipos = Table.TransformColumnTypes(Vazios, {{"Tipo de linha", type text}, {"País", type text}, {"Produção 2024 (t)", Int64.Type}, {"Produção 2025 (t)", Int64.Type}, {"Reservas informadas (t)", Int64.Type}, {"Observação", type text}, {"Fonte", type text}}, "en-US")
+				in
+				    Tipos
+

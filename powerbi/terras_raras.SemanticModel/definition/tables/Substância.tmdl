@@ -1,0 +1,30 @@
+/// Uma linha por processo detalhado e substância de terras raras. As medidas contam processos, não linhas.
+table Substância
+	lineageTag: 171c28fe-aa23-46b1-b972-a75e30d88c18
+
+	column Processo
+		dataType: string
+		isHidden
+		lineageTag: 0804669b-934a-4b1e-aabf-bc465524eb7c
+		summarizeBy: none
+		sourceColumn: Processo
+
+	/// Substância de terras raras declarada no SCM. Pode ser secundária no processo.
+	column Substância
+		dataType: string
+		lineageTag: 28a76b6f-7775-4e60-81ce-c0d42ef83b83
+		summarizeBy: none
+		sourceColumn: Substância
+
+	partition Substância = m
+		mode: import
+		source =
+				let
+				    Cabecalho = Table.PromoteHeaders(Planilha{[Item = "Base", Kind = "Sheet"]}[Data], [PromoteAllScalars = true]),
+				    Colunas = Table.SelectRows(Table.SelectColumns(Cabecalho, {"Processo", "Substâncias de terras raras (SCM)"}), each [Processo] <> null),
+				    Lista = Table.TransformColumns(Colunas, {{"Substâncias de terras raras (SCM)", each Text.Split(_, " | ")}}),
+				    Linhas = Table.RenameColumns(Table.ExpandListColumn(Lista, "Substâncias de terras raras (SCM)"), {{"Substâncias de terras raras (SCM)", "Substância"}}),
+				    Tipos = Table.TransformColumnTypes(Linhas, {{"Processo", type text}, {"Substância", type text}})
+				in
+				    Tipos
+

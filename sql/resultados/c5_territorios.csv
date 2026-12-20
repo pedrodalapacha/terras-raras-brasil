@@ -1,0 +1,101 @@
+tipo,grupo,fase,codigo,nome,processos
+UC,UC APA,Área de Proteção Ambiental,0000.29.0301,ÁREA DE PROTEÇÃO AMBIENTAL CAMINHOS ECOLÓGICOS DA BOA ESPERANÇA,71
+UC,UC uso sustentável (sem APA e RPPN),Floresta,0000.16.0885,FLORESTA ESTADUAL DO AMAPÁ,57
+UC,UC APA,Área de Proteção Ambiental,0000.52.0900,ÁREA DE PROTEÇÃO AMBIENTAL POUSO ALTO,40
+Quilombo,Quilombo titulado,TITULO PARCIAL,112.0,KALUNGA,29
+UC,UC APA,Área de Proteção Ambiental,0000.29.1569,ÁREA DE PROTEÇÃO AMBIENTAL DA SERRA DO OURO,12
+UC,UC APA,Área de Proteção Ambiental,0000.00.0029,ÁREA DE PROTEÇÃO AMBIENTAL SERRA DA IBIAPABA,9
+Quilombo,Quilombo em regularização,RTID,nan,BREJO DOS NEGROS,8
+UC,UC APA,Área de Proteção Ambiental,0000.31.1771,ÁREA DE PROTEÇÃO AMBIENTAL DA BACIA HIDROGRÁFICA DO RIO MACHADO,8
+UC,UC APA,Área de Proteção Ambiental,0910.42.2923,ÁREA DE PROTEÇÃO AMBIENTAL SERRA DONA FRANCISCA,8
+UC,UC APA,Área de Proteção Ambiental,0000.29.0319,ÁREA DE PROTEÇÃO AMBIENTAL DO PRATIGI,7
+UC,UC APA,Área de Proteção Ambiental,0000.41.0500,ÁREA DE PROTEÇÃO AMBIENTAL ESTADUAL DE GUARATUBA,7
+UC,UC proteção integral,Estação Ecológica,0000.29.0294,ESTAÇÃO ECOLÓGICA WENCESLAU GUIMARÃES,6
+Quilombo,Quilombo em regularização,DECRETO,18.0,FAMÍLIA MAGALHÃES,5
+UC,UC uso sustentável (sem APA e RPPN),Floresta,0000.00.0113,FLORESTA NACIONAL DO AMAPÁ,5
+UC,UC RPPN,Reserva Particular do Patrimônio Natural,0000.00.1250,RESERVA PARTICULAR DO PATRIMÔNIO NATURAL FAZENDA VEREDA GRANDE,5
+UC,UC APA,Área de Proteção Ambiental,0000.00.5126,ÁREA DE PROTEÇÃO AMBIENTAL DA FOZ DO RIO DOCE,5
+UC,UC APA,Área de Proteção Ambiental,0000.00.0011,ÁREA DE PROTEÇÃO AMBIENTAL SERRA DA MANTIQUEIRA,5
+UC,UC uso sustentável (sem APA e RPPN),Floresta,0000.00.0118,FLORESTA NACIONAL DO JAMARI,4
+UC,UC APA,Área de Proteção Ambiental,,nome omitido,4
+UC,UC APA,Área de Proteção Ambiental,0000.29.0306,ÁREA DE PROTEÇÃO AMBIENTAL PONTA DA BALEIA / ABROLHOS,4
+UC,UC APA,Área de Proteção Ambiental,0000.00.1683,ÁREA DE PROTEÇÃO AMBIENTAL SERRA DA MERUOCA,4
+Quilombo,Quilombo em regularização,DECRETO,101.0,KALUNGA DO MIMOSO,3
+UC,UC proteção integral,Monumento Natural,0000.00.4855,MONUMENTO NATURAL CAVERNAS DE SÃO DESIDÉRIO,3
+Quilombo,Quilombo em regularização,RTID,,nome omitido,3
+UC,UC APA,Área de Proteção Ambiental,,nome omitido,3
+UC,UC APA,Área de Proteção Ambiental,,nome omitido,3
+UC,UC APA,Área de Proteção Ambiental,0000.29.1017,ÁREA DE PROTEÇÃO AMBIENTAL DE SÃO DESIDÉRIO,3
+UC,UC APA,Área de Proteção Ambiental,0660.52.3592,ÁREA DE PROTEÇÃO AMBIENTAL DO LIMOEIRO,3
+UC,UC APA,Área de Proteção Ambiental,0000.31.0402,ÁREA DE PROTEÇÃO AMBIENTAL FERNÃO DIAS,3
+UC,UC uso sustentável (sem APA e RPPN),Área de Relevante Interesse Ecológico,0320.32.2054,ÁREA DE RELEVANTE INTERESSE ECOLÓGICO DO DEGREDO,3
+UC,UC uso sustentável (sem APA e RPPN),Área de Relevante Interesse Ecológico,0850.52.3818,AREA DE RELEVANTE INTERESSE ECOLOGICO MATA DAS PEROBAS TIM FERREIRA,2
+UC,UC uso sustentável (sem APA e RPPN),Floresta,0000.13.1001,FLORESTA ESTADUAL SUCUNDURI,2
+UC,UC uso sustentável (sem APA e RPPN),Floresta,0000.00.0088,FLORESTA NACIONAL DE CARAJÁS,2
+UC,UC uso sustentável (sem APA e RPPN),Reserva de Desenvolvimento Sustentável,0000.13.0982,RESERVA DE DESENVOLVIMENTO SUSTENTÁVEL ARIPUANÃ,2
+UC,UC RPPN,Reserva Particular do Patrimônio Natural,0000.00.1257,RESERVA PARTICULAR DO PATRIMÔNIO NATURAL FAZENDA SERROTE,2
+UC,UC RPPN,Reserva Particular do Patrimônio Natural,0000.26.5150,RESERVA PARTICULAR DO PATRIMÔNIO NATURAL GAIPIÓ,2
+TI,TI em identificação,Delimitada,,nome omitido,2
+UC,UC APA,Área de Proteção Ambiental,,nome omitido,2
+UC,UC APA,Área de Proteção Ambiental,,nome omitido,2
+UC,UC APA,Área de Proteção Ambiental,0000.29.0328,ÁREA DE PROTEÇÃO AMBIENTAL BAÍA DE CAMAMU,2
+UC,UC APA,Área de Proteção Ambiental,0000.29.0309,ÁREA DE PROTEÇÃO AMBIENTAL COSTA DE ITACARÉ/ SERRA GRANDE,2
+UC,UC APA,Área de Proteção Ambiental,2200.29.3803,ÁREA DE PROTEÇÃO AMBIENTAL DE COSTA DOURADA,2
+UC,UC APA,Área de Proteção Ambiental,0000.24.1469,ÁREA DE PROTEÇÃO AMBIENTAL DOS RECIFES DE CORAIS,2
+UC,UC APA,Área de Proteção Ambiental,0000.41.0498,ÁREA DE PROTEÇÃO AMBIENTAL ESTADUAL DA ESCARPA DEVONIANA,2
+UC,UC APA,Área de Proteção Ambiental,0000.29.0312,ÁREA DE PROTEÇÃO AMBIENTAL LAGOA ENCANTADA,2
+UC,UC APA,Área de Proteção Ambiental,0000.35.1708,ÁREA DE PROTEÇÃO AMBIENTAL PIRACICABA JUQUERÍ-MIRIM AREA II,2
+UC,UC APA,Área de Proteção Ambiental,0950.35.1570,AREA DE PROTEÇÃO AMBIENTAL DE CAMPINAS,1
+UC,UC APA,Área de Proteção Ambiental,0430.33.1897,AREA DE PROTEÇÃO AMBIENTAL MUNICIPAL SERRA DO SAMBÊ,1
+Quilombo,Quilombo outros ou sem fase,Contestação,0.0,BONGUE,1
+Quilombo,Quilombo titulado,TITULO PARCIAL,91.0,CONCEIÇAO DAS CRIOULAS,1
+TI,TI declarada,Declarada,65101,Comexatibá,1
+UC,UC proteção integral,Estação Ecológica,0000.00.0047,ESTAÇÃO ECOLÓGICA DA TERRA DO MEIO,1
+UC,UC proteção integral,Estação Ecológica,0000.11.0764,ESTAÇÃO ECOLÓGICA SAMUEL,1
+UC,UC uso sustentável (sem APA e RPPN),Floresta,0000.15.1038,FLORESTA ESTADUAL DO PARU,1
+UC,UC uso sustentável (sem APA e RPPN),Floresta,0000.00.0077,FLORESTA NACIONAL DE ASSUNGUI,1
+UC,UC uso sustentável (sem APA e RPPN),Floresta,0000.00.0129,FLORESTA NACIONAL DE PASSA QUATRO,1
+Quilombo,Quilombo em regularização,PORTARIA,nan,MAROBÁ DOS TEIXEIRA,1
+UC,UC proteção integral,Parque,0000.13.1008,PARQUE ESTADUAL SERRA DO ARACÁ,1
+UC,UC proteção integral,Parque,0000.00.3519,PARQUE NACIONAL DOS CAMPOS FERRUGINOSOS,1
+UC,UC proteção integral,Parque,4630.31.2710,PARQUE NATURAL MUNICIPAL DA BIQUINHA,1
+UC,UC proteção integral,Parque,0093.33.3621,PARQUE NATURAL MUNICIPAL DA RESTINGA DE CARAPEBUS,1
+UC,UC uso sustentável (sem APA e RPPN),Reserva de Desenvolvimento Sustentável,0000.16.0292,RESERVA DE DESENVOLVIMENTO SUSTENTÁVEL DO RIO IRATAPURU,1
+UC,UC uso sustentável (sem APA e RPPN),Reserva Extrativista,0000.00.0252,RESERVA EXTRATIVISTA MARINHA DO CORUMBAU,1
+UC,UC RPPN,Reserva Particular do Patrimônio Natural,0000.00.1097,RESERVA PARTICULAR DO PATRIMÔNIO NATURAL CAETEZAL,1
+UC,UC RPPN,Reserva Particular do Patrimônio Natural,0000.42.4579,RESERVA PARTICULAR DO PATRIMÔNIO NATURAL ESTADUAL ITUTUPÃ,1
+UC,UC RPPN,Reserva Particular do Patrimônio Natural,0000.00.1401,RESERVA PARTICULAR DO PATRIMÔNIO NATURAL FAZENDA AVAÍ,1
+UC,UC RPPN,Reserva Particular do Patrimônio Natural,0000.27.4207,RESERVA PARTICULAR DO PATRIMÔNIO NATURAL GUANABARA,1
+UC,UC RPPN,Reserva Particular do Patrimônio Natural,0000.00.2182,RESERVA PARTICULAR DO PATRIMÔNIO NATURAL RESERVA MARIA VICENTINI LOPES,1
+UC,UC RPPN,Reserva Particular do Patrimônio Natural,0000.00.2212,RESERVA PARTICULAR DO PATRIMÔNIO NATURAL SER NATIVO,1
+UC,UC RPPN,Reserva Particular do Patrimônio Natural,0000.29.5044,RESERVA PARTICULAR DO PATRIMÔNIO NATURAL TUIUIU,1
+Quilombo,Quilombo em regularização,RTID,44.0,SUMIDOURO,1
+Quilombo,Quilombo titulado,TITULADO,66.0,VOLTA DO CAMPO GRANDE,1
+Quilombo,Quilombo em regularização,RTID,,nome omitido,1
+Quilombo,Quilombo titulado,TITULO PARCIAL,,nome omitido,1
+TI,TI homologada ou regularizada,Regularizada,,nome omitido,1
+UC,UC APA,Área de Proteção Ambiental,,nome omitido,1
+UC,UC APA,Área de Proteção Ambiental,,nome omitido,1
+UC,UC APA,Área de Proteção Ambiental,,nome omitido,1
+UC,UC APA,Área de Proteção Ambiental,,nome omitido,1
+UC,UC APA,Área de Proteção Ambiental,,nome omitido,1
+UC,UC APA,Área de Proteção Ambiental,,nome omitido,1
+UC,UC proteção integral,Parque,,nome omitido,1
+UC,UC uso sustentável (sem APA e RPPN),Floresta,,nome omitido,1
+UC,UC uso sustentável (sem APA e RPPN),Floresta,,nome omitido,1
+UC,UC uso sustentável (sem APA e RPPN),Reserva de Desenvolvimento Sustentável,,nome omitido,1
+UC,UC APA,Área de Proteção Ambiental,2200.31.1528,ÁREA DE PROTEÇÃO AMBIENTAL BOM JESUS,1
+UC,UC APA,Área de Proteção Ambiental,0000.24.1471,ÁREA DE PROTEÇÃO AMBIENTAL BONFIM/GUARAÍRA,1
+UC,UC APA,Área de Proteção Ambiental,0093.33.3629,ÁREA DE PROTEÇÃO AMBIENTAL DA CARAPEBA BOA,1
+UC,UC APA,Área de Proteção Ambiental,0420.33.3165,ÁREA DE PROTEÇÃO AMBIENTAL DE ENGENHEIRO PASSOS APAEP,1
+UC,UC APA,Área de Proteção Ambiental,0000.00.0019,ÁREA DE PROTEÇÃO AMBIENTAL DELTA DO PARNAIBA,1
+UC,UC APA,Área de Proteção Ambiental,0000.25.0902,ÁREA DE PROTEÇÃO AMBIENTAL DO CARIRI,1
+UC,UC APA,Área de Proteção Ambiental,1580.42.4310,ÁREA DE PROTEÇÃO AMBIENTAL DO RIO VERMELHO,1
+UC,UC APA,Área de Proteção Ambiental,0000.00.0268,ÁREA DE PROTEÇÃO AMBIENTAL DO TAPAJÓS,1
+UC,UC APA,Área de Proteção Ambiental,0760.52.3855,ÁREA DE PROTEÇÃO AMBIENTAL FAZENDA NOVA,1
+UC,UC APA,Área de Proteção Ambiental,0000.29.1015,ÁREA DE PROTEÇÃO AMBIENTAL LAGO DE SOBRADINHO,1
+UC,UC APA,Área de Proteção Ambiental,0120.52.4413,ÁREA DE PROTEÇÃO AMBIENTAL MOYSES DE CARVALHO ALVES,1
+UC,UC APA,Área de Proteção Ambiental,1580.52.3856,ÁREA DE PROTEÇÃO AMBIENTAL PALMELO,1
+UC,UC APA,Área de Proteção Ambiental,0000.24.1472,ÁREA DE PROTEÇÃO AMBIENTAL PIQUIRI-UNA,1
+UC,UC APA,Área de Proteção Ambiental,0000.35.1716,ÁREA DE PROTEÇÃO AMBIENTAL SERRA DO MAR,1
+UC,UC uso sustentável (sem APA e RPPN),Área de Relevante Interesse Ecológico,0607.32.3065,ÁREA DE RELEVANTE INTERESSE ECOLÓGICO MUNICIPAL AROEIRAS DO RIACHO,1

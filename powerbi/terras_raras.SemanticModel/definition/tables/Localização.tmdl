@@ -1,0 +1,37 @@
+/// Uma linha por processo detalhado e município. Um processo em dois municípios tem duas linhas; as medidas contam processos, não linhas.
+table Localização
+	lineageTag: b532cf68-af7f-458c-b0c4-75c952e80c36
+
+	column Processo
+		dataType: string
+		isHidden
+		lineageTag: 2b573813-5a40-4cda-b84d-777799256079
+		summarizeBy: none
+		sourceColumn: Processo
+
+	/// Nome e UF, porque há municípios de mesmo nome em UFs diferentes.
+	column Município
+		dataType: string
+		lineageTag: ccb551f0-fda4-43d1-a133-b1386c8ca601
+		summarizeBy: none
+		sourceColumn: Município
+
+	column UF
+		dataType: string
+		lineageTag: c736646e-ffdb-412c-852a-e9f30a98327d
+		summarizeBy: none
+		sourceColumn: UF
+
+	partition Localização = m
+		mode: import
+		source =
+				let
+				    Cabecalho = Table.PromoteHeaders(Planilha{[Item = "Base", Kind = "Sheet"]}[Data], [PromoteAllScalars = true]),
+				    Colunas = Table.SelectRows(Table.SelectColumns(Cabecalho, {"Processo", "Municípios"}), each [Processo] <> null),
+				    Lista = Table.TransformColumns(Colunas, {{"Municípios", each Text.Split(_, "; ")}}),
+				    Linhas = Table.RenameColumns(Table.ExpandListColumn(Lista, "Municípios"), {{"Municípios", "Município"}}),
+				    ComUF = Table.AddColumn(Linhas, "UF", each Text.End([Município], 2)),
+				    Tipos = Table.TransformColumnTypes(ComUF, {{"Processo", type text}, {"Município", type text}, {"UF", type text}})
+				in
+				    Tipos
+

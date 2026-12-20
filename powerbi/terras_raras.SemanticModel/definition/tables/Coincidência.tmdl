@@ -1,0 +1,19 @@
+/// sim ou não: se a área do processo coincide com algum território. Filtra os detalhados e os protegidos.
+table Coincidência
+	lineageTag: dc770572-5e6e-4f15-a2b3-5068ac6936c0
+
+	/// sim = a área sobrepõe terra indígena, unidade de conservação ou quilombo. Não prova ilegalidade nem dano.
+	column 'Coincide com algum território'
+		dataType: string
+		lineageTag: c4d307c7-12d4-4d6a-8cc1-b7c798beb13c
+		summarizeBy: none
+		sourceColumn: Coincide com algum território
+
+	partition Coincidência = m
+		mode: import
+		source =
+				let
+				    Tabela = #table(type table [#"Coincide com algum território" = text], {{"sim"}, {"não"}})
+				in
+				    Tabela
+

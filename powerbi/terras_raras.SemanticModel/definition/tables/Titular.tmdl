@@ -1,0 +1,63 @@
+/// Uma linha por raiz de CNPJ dos processos detalhados (413), com a controladora identificada no capítulo 4.
+table Titular
+	lineageTag: 07ae154d-0a60-4566-9ef5-fc65bd4d5e70
+
+	/// 8 primeiros dígitos do CNPJ, como texto. Não é grupo econômico.
+	column 'Raiz do CNPJ ou código'
+		dataType: string
+		lineageTag: cd430143-560b-4a93-b8c0-4b07e1cd5af5
+		summarizeBy: none
+		sourceColumn: Raiz do CNPJ ou código
+
+	column Titular
+		dataType: string
+		lineageTag: 68009711-ba29-4e00-b8a4-8f12d2d47a4e
+		summarizeBy: none
+		sourceColumn: Titular
+
+	column Controladora
+		dataType: string
+		lineageTag: f19e194b-a5d8-4413-ad7d-4f087906e88b
+		summarizeBy: none
+		sourceColumn: Controladora
+
+	column 'País de registro da controladora'
+		dataType: string
+		lineageTag: dc1d8572-582e-405b-9461-c41e4b037f34
+		summarizeBy: none
+		sourceColumn: País de registro da controladora
+
+	column 'País da sede da controladora'
+		dataType: string
+		lineageTag: 60aa3f58-eb6d-4353-96f2-098a607bd39f
+		summarizeBy: none
+		sourceColumn: País da sede da controladora
+
+	column 'Controle, pelo registro'
+		dataType: string
+		lineageTag: 07e74b3e-ab07-4ca8-ba2b-37c2039e0042
+		summarizeBy: none
+		sourceColumn: Controle, pelo registro
+
+	column 'Controle, pela sede'
+		dataType: string
+		lineageTag: 496f67c8-764f-4cf7-b695-933f6f7e6232
+		summarizeBy: none
+		sourceColumn: Controle, pela sede
+
+	partition Titular = m
+		mode: import
+		source =
+				let
+				    Cabecalho = Table.PromoteHeaders(Planilha{[Item = "Base", Kind = "Sheet"]}[Data], [PromoteAllScalars = true]),
+				    Colunas = Table.SelectColumns(Cabecalho, {"Raiz do CNPJ ou código", "Titular (razão social)", "País de registro da controladora", "País da sede da controladora", "Controle, pelo registro", "Controle, pela sede"}),
+				    Distintos = Table.Distinct(Table.SelectRows(Colunas, each [Raiz do CNPJ ou código] <> null)),
+				    Pesquisa = Table.SelectColumns(Table.PromoteHeaders(Planilha{[Item = "Controladoras", Kind = "Sheet"]}[Data], [PromoteAllScalars = true]), {"Raiz do CNPJ ou código", "Controladora"}),
+				    Junta = Table.NestedJoin(Distintos, {"Raiz do CNPJ ou código"}, Pesquisa, {"Raiz do CNPJ ou código"}, "Pesquisa", JoinKind.LeftOuter),
+				    Expande = Table.ExpandTableColumn(Junta, "Pesquisa", {"Controladora"}),
+				    Preenche = Table.ReplaceValue(Expande, null, "fora da pesquisa", Replacer.ReplaceValue, {"Controladora"}),
+				    Nomes = Table.RenameColumns(Preenche, {{"Titular (razão social)", "Titular"}}),
+				    Tipos = Table.TransformColumnTypes(Nomes, {{"Raiz do CNPJ ou código", type text}, {"Titular", type text}, {"Controladora", type text}, {"País de registro da controladora", type text}, {"País da sede da controladora", type text}, {"Controle, pelo registro", type text}, {"Controle, pela sede", type text}})
+				in
+				    Tipos
+

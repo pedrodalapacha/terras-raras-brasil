@@ -1,0 +1,48 @@
+/// Os 615 processos de pessoas físicas, de empresários individuais e de empresas com nome de pessoa, só somados. Uma linha por combinação de fase agrupada, faixa do ano e coincidência; nenhuma tem menos de 5 processos.
+table Protegidos
+	lineageTag: d10a05c9-a910-40fc-bf3d-61f64e6eb03b
+
+	column 'Fase agrupada'
+		dataType: string
+		isHidden
+		lineageTag: c394fa1a-19d6-4332-891c-904fa36a49fd
+		summarizeBy: none
+		sourceColumn: Fase agrupada
+
+	column 'Faixa do ano de protocolo'
+		dataType: string
+		isHidden
+		lineageTag: 985ac5e7-9b20-45a3-a9c3-7b68352e0d22
+		summarizeBy: none
+		sourceColumn: Faixa do ano de protocolo
+
+	column 'Coincide com algum território'
+		dataType: string
+		isHidden
+		lineageTag: 4b3d65a3-348f-4424-a8bd-21315aac8c40
+		summarizeBy: none
+		sourceColumn: Coincide com algum território
+
+	column 'Quantidade de processos'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 93d880dd-7835-4211-8ed0-b25ff41493f2
+		summarizeBy: none
+		sourceColumn: Quantidade de processos
+
+	partition Protegidos = m
+		mode: import
+		source =
+				let
+				    Cabecalho = Table.PromoteHeaders(Planilha{[Item = "Agregado", Kind = "Sheet"]}[Data], [PromoteAllScalars = true]),
+				    Linhas = Table.SelectRows(Cabecalho, each [Fase] <> null),
+				    Nomes = Table.RenameColumns(Linhas, {{"Fase", "Fase agrupada"}}),
+				    // 39 processos foram publicados sem a faixa do ano
+				    SemFaixa = Table.ReplaceValue(Nomes, "todos os anos", "sem faixa publicada", Replacer.ReplaceValue, {"Faixa do ano de protocolo"}),
+				    Tipos = Table.TransformColumnTypes(SemFaixa, {{"Fase agrupada", type text}, {"Faixa do ano de protocolo", type text}, {"Coincide com algum território", type text}, {"Quantidade de processos", Int64.Type}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Exception
+

@@ -1,0 +1,21 @@
+versao,etapa,descricao,n,anos,n_em_risco,pouco_em_risco,pct_avanco,pct_saida,pct_relatorio_negativo,pct_relatorio_nao_aprovado,pct_outro_encerramento,pct_ainda_na_etapa
+principal,E1,protocolo -> alvará de pesquisa,5689,3,388.0,False,74.0,16.5,0.0,0.0,0.8,8.7
+principal,E1,protocolo -> alvará de pesquisa,5689,5,158.0,False,76.4,18.1,0.0,0.0,0.8,4.7
+principal,E2,alvará -> relatório final entregue,4303,3,959.0,False,12.7,16.6,11.0,0.0,1.2,58.5
+principal,E2,alvará -> relatório final entregue,4303,5,371.0,False,23.0,18.6,13.4,0.1,9.0,35.9
+principal,E3,relatório entregue -> relatório aprovado,597,3,177.0,False,13.7,13.6,4.2,9.9,16.3,42.3
+principal,E3,relatório entregue -> relatório aprovado,597,5,119.0,False,17.3,13.6,4.2,11.4,17.5,36.0
+principal,E4,relatório aprovado -> requerimento de lavra,124,3,21.0,False,64.6,2.6,0.0,0.0,0.0,32.8
+principal,E4,relatório aprovado -> requerimento de lavra,124,5,7.0,True,76.1,7.5,0.0,0.0,0.0,16.4
+principal,E5,requerimento de lavra -> concessão de lavra,82,3,47.0,False,26.2,5.1,0.0,0.0,0.0,68.7
+principal,E5,requerimento de lavra -> concessão de lavra,82,5,30.0,False,38.3,10.2,0.0,0.0,0.0,51.5
+sem_saidas_nao_homologadas,E1,protocolo -> alvará de pesquisa,5689,3,389.0,False,74.0,16.3,0.0,0.0,0.8,8.9
+sem_saidas_nao_homologadas,E1,protocolo -> alvará de pesquisa,5689,5,159.0,False,76.5,17.9,0.0,0.0,0.8,4.8
+sem_saidas_nao_homologadas,E2,alvará -> relatório final entregue,4303,3,968.0,False,13.2,12.3,11.2,0.0,1.3,62.0
+sem_saidas_nao_homologadas,E2,alvará -> relatório final entregue,4303,5,374.0,False,24.0,14.4,13.7,0.2,9.5,38.2
+sem_saidas_nao_homologadas,E3,relatório entregue -> relatório aprovado,597,3,177.0,False,13.7,13.5,4.2,10.0,16.3,42.3
+sem_saidas_nao_homologadas,E3,relatório entregue -> relatório aprovado,597,5,119.0,False,17.3,13.5,4.2,11.6,17.5,35.9
+sem_saidas_nao_homologadas,E4,relatório aprovado -> requerimento de lavra,124,3,21.0,False,64.6,2.6,0.0,0.0,0.0,32.8
+sem_saidas_nao_homologadas,E4,relatório aprovado -> requerimento de lavra,124,5,7.0,True,76.1,7.5,0.0,0.0,0.0,16.4
+sem_saidas_nao_homologadas,E5,requerimento de lavra -> concessão de lavra,82,3,47.0,False,26.2,5.1,0.0,0.0,0.0,68.7
+sem_saidas_nao_homologadas,E5,requerimento de lavra -> concessão de lavra,82,5,32.0,False,38.3,6.8,0.0,0.0,0.0,54.9

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "p00_inicio",
+    "p01_mundo",
+    "p02_fases",
+    "p03_tempo",
+    "p04_controle",
+    "p05_onde",
+    "p06_territorios",
+    "p07_mercado",
+    "p08_conclusao",
+    "p09_metodo"
+  ],
+  "activePageName": "p00_inicio"
+}

@@ -1,0 +1,27 @@
+/// Faixas do ano de protocolo. "Sem faixa publicada" são 39 processos protegidos que coincidem com território.
+table 'Faixa do ano'
+	lineageTag: 2ac9589a-c959-4df9-928f-f85035426b5c
+
+	column 'Faixa do ano de protocolo'
+		dataType: string
+		lineageTag: c9576e35-fe70-4584-aa56-df91de18a17f
+		summarizeBy: none
+		sourceColumn: Faixa do ano de protocolo
+		sortByColumn: 'Ordem da faixa'
+
+	column 'Ordem da faixa'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 25765de2-1c54-42dd-aa0e-02d9a32ab7a3
+		summarizeBy: none
+		sourceColumn: Ordem da faixa
+
+	partition 'Faixa do ano' = m
+		mode: import
+		source =
+				let
+				    Tabela = #table(type table [#"Faixa do ano de protocolo" = text, #"Ordem da faixa" = Int64.Type], {{"até 2019", 1}, {"2020 a 2026", 2}, {"sem faixa publicada", 3}})
+				in
+				    Tabela
+

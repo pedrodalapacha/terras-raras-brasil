@@ -1,0 +1,40 @@
+/// Situação dos alvarás dos processos em autorização de pesquisa em 15/12/2026 (capítulo 3). As linhas se contêm umas às outras: nunca somar.
+table 'Alvará vencido'
+	lineageTag: 73823f48-79f5-45c7-863b-bc6562b28be7
+
+	column Situação
+		dataType: string
+		lineageTag: 6a2437ee-fca7-466c-8baf-f66e0b28c026
+		summarizeBy: none
+		sourceColumn: Situação
+		sortByColumn: 'Ordem da situação'
+
+	column Processos
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 3ef51d89-9153-4c63-8e35-f917d22d1878
+		summarizeBy: none
+		sourceColumn: Processos
+
+	column 'Ordem da situação'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 41cc707c-40c8-4ddb-8681-8848bcc99b5b
+		summarizeBy: none
+		sourceColumn: Ordem da situação
+
+	partition 'Alvará vencido' = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "c3_08_alvara_vencido_funil.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Nomes = Table.RenameColumns(Table.SelectColumns(Cabecalho, {"item", "processos"}), {{"item", "Situação"}, {"processos", "Processos"}}),
+				    Limpa = Table.TransformColumns(Nomes, {{"Situação", each Text.Trim(Text.TrimStart(_, {" ", "-", "="}))}}),
+				    ComOrdem = Table.AddIndexColumn(Limpa, "Ordem da situação", 1, 1),
+				    Tipos = Table.TransformColumnTypes(ComOrdem, {{"Situação", type text}, {"Processos", Int64.Type}, {"Ordem da situação", Int64.Type}}, "en-US")
+				in
+				    Tipos
+

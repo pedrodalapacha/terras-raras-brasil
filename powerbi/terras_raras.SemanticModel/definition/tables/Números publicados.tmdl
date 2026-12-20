@@ -1,0 +1,43 @@
+/// Números fechados dos capítulos (coluna Publicado da aba Conferência). Não respondem a filtro.
+table 'Números publicados'
+	lineageTag: e0f6b709-e4a3-4358-8438-f6aff1900239
+
+	column Nº
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 798e36b0-0880-43fa-9d40-6f208e3fc566
+		summarizeBy: none
+		sourceColumn: Nº
+
+	column Capítulo
+		dataType: int64
+		formatString: 0
+		lineageTag: 0cd73104-59b2-46f9-9425-4334a3283e1f
+		summarizeBy: none
+		sourceColumn: Capítulo
+
+	column 'O que é'
+		dataType: string
+		lineageTag: bcda7e50-f6ae-4955-bbba-077239071986
+		summarizeBy: none
+		sourceColumn: O que é
+
+	column Publicado
+		dataType: double
+		isHidden
+		lineageTag: 7351ad1f-04c0-4f2d-80ad-1f68a1d28ac4
+		summarizeBy: none
+		sourceColumn: Publicado
+
+	partition 'Números publicados' = m
+		mode: import
+		source =
+				let
+				    SemTitulo = Table.Skip(Planilha{[Item = "Conferência", Kind = "Sheet"]}[Data], each [Column1] <> "Nº"),
+				    Cabecalho = Table.PromoteHeaders(SemTitulo, [PromoteAllScalars = true]),
+				    Colunas = Table.SelectColumns(Table.SelectRows(Cabecalho, each [Publicado] <> null), {"Nº", "Capítulo", "O que é", "Publicado"}),
+				    Tipos = Table.TransformColumnTypes(Colunas, {{"Nº", Int64.Type}, {"Capítulo", Int64.Type}, {"O que é", type text}, {"Publicado", type number}})
+				in
+				    Tipos
+

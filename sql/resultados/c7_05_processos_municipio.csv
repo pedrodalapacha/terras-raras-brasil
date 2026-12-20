@@ -1,0 +1,318 @@
+codigo_ibge,municipio,uf,tipo_linha,processos,concessoes_lavra,requerimentos_lavra,processos_alocados,concessoes_alocadas,requerimentos_alocados,area_requerida_ha,observacao
+2918001,Jequié,BA,município,127,0,0,92,0,0,134531.51,
+5213087,Minaçu,GO,município,78,7,1,63,7,1,59745.45,
+2917607,Jaguaquara,BA,município,69,0,0,47,0,0,74241.19,
+3153400,Presidente Olegário,MG,município,67,0,0,56,0,0,83761.96,
+3110301,Caldas,MG,município,63,0,0,48,0,0,26197.62,
+3151800,Poços de Caldas,MG,município,56,1,0,44,1,0,12318.39,
+2916807,Itarantim,BA,município,52,0,0,38,0,0,69022.21,
+5218805,Rio Verde,GO,município,52,0,0,46,0,0,84150.15,
+2932101,Ubaíra,BA,município,49,0,0,27,0,0,36189.27,
+2920502,Maracás,BA,município,46,0,0,36,0,0,65221.87,
+2925105,Poções,BA,município,46,0,0,31,0,0,47751.15,
+3168101,Tapira,MG,município,46,0,2,40,0,2,60693.76,
+3203205,Linhares,ES,município,44,0,8,40,0,8,27405.82,
+5212204,Jussara,GO,município,42,0,0,39,0,0,73601.91,
+5205307,Cavalcante,GO,município,41,0,0,36,0,0,62614.19,
+4306908,Encruzilhada do Sul,RS,município,41,0,0,38,0,0,66188.96,
+2920403,Manoel Vitorino,BA,município,41,0,0,30,0,0,54744.68,
+2933505,Wenceslau Guimarães,BA,município,40,0,0,26,0,0,37073.06,
+5213707,Montes Claros de Goiás,GO,município,39,0,0,35,0,0,62407.51,
+3204906,São Mateus,ES,município,38,0,5,33,0,5,11871.46,
+2918704,Lafaiete Coutinho,BA,município,37,0,0,20,0,0,37989.54,
+5216403,Paraúna,GO,município,37,0,0,28,0,0,53825.71,
+2925006,Planalto,BA,município,37,0,0,27,0,0,45269.43,
+2928505,Santa Terezinha,BA,município,34,0,0,20,0,0,34375.83,
+2904308,Brejões,BA,município,33,0,0,18,0,0,34554.43,
+3129509,Ibiá,MG,município,33,0,0,30,0,0,55554.35,
+2916856,Itatim,BA,município,33,0,0,22,0,0,41051.79,
+2925758,Presidente Tancredo Neves,BA,município,33,0,0,23,0,0,32492.09,
+3159209,Santa Rita de Caldas,MG,município,33,0,0,21,0,0,25409.27,
+3148004,Patos de Minas,MG,município,32,0,0,27,0,0,40143.78,
+3104007,Araxá,MG,município,31,3,5,25,3,5,25812.39,
+2911907,Iaçu,BA,município,31,0,0,21,0,0,39971.86,
+2916708,Itaquara,BA,município,31,0,0,17,0,0,28695.67,
+3102605,Andradas,MG,município,30,0,0,25,0,0,16394.12,
+2914208,Irajuba,BA,município,30,0,0,20,0,0,37673.69,
+1600501,Oiapoque,AP,município,30,0,0,28,0,0,240403.79,
+2901007,Amargosa,BA,município,28,0,0,14,0,0,26110.45,
+2921302,Milagres,BA,município,28,0,0,17,0,0,28763.79,
+5207105,Diorama,GO,município,27,0,0,11,0,0,18774.38,
+1711506,Jaú do Tocantins,TO,município,27,0,0,12,0,0,9737.6,
+3131505,Ipuiúna,MG,município,26,0,0,20,0,0,22735.61,
+2922805,Nova Itarana,BA,município,26,0,0,15,0,0,27233.15,
+5210208,Iporá,GO,município,25,0,0,20,0,0,31174.45,
+2924900,Planaltino,BA,município,25,0,0,16,0,0,31615.13,
+2927903,Santa Inês,BA,município,25,0,0,11,0,0,19309.66,
+2903953,Bom Jesus da Serra,BA,município,24,0,0,16,0,0,23066.01,
+2919058,Lajedo do Tabocal,BA,município,24,0,0,14,0,0,24862.09,
+5213772,Montividiu do Norte,GO,município,24,0,0,18,0,0,23679.53,
+2931301,Tapiramutá,BA,município,24,0,0,19,0,0,37520.21,
+2915106,Itagi,BA,município,23,0,0,13,0,0,14881.39,
+2918209,Jiquiriçá,BA,município,23,0,0,14,0,0,22443.89,
+5218003,Porangatu,GO,município,23,0,0,23,0,0,39595.55,
+2906907,Caravelas,BA,município,22,0,1,21,0,1,4274.92,
+2931608,Teolândia,BA,município,22,0,0,10,0,0,16422.28,
+2602308,Bonito,PE,município,21,0,0,12,0,0,18335.08,
+2909505,Cravolândia,BA,município,21,0,0,10,0,0,17869.69,
+2916906,Itiruçu,BA,município,21,0,0,8,0,0,15439.11,
+5213509,Monte Alegre de Goiás,GO,município,21,0,1,19,0,0,25464.33,
+2903706,Boa Nova,BA,município,20,0,0,13,0,0,18207.0,
+4127601,Tijucas do Sul,PR,município,20,0,0,16,0,0,27081.89,
+3168903,Tiros,MG,município,20,0,0,17,0,0,16192.32,
+3170750,Varjão de Minas,MG,município,20,0,0,13,0,0,23804.11,
+2600906,Amaraji,PE,município,19,0,0,14,0,0,24529.92,
+1300144,Apuí,AM,município,19,0,0,19,0,0,141971.9,
+3111002,Campestre,MG,município,19,0,0,7,0,0,8016.62,
+3113008,Caraí,MG,município,19,0,0,14,0,0,19073.76,
+2918407,Juazeiro,BA,município,19,0,0,17,0,0,29907.04,
+2931350,Teixeira de Freitas,BA,município,19,0,0,18,0,0,1104.29,
+5221452,Trombas,GO,município,19,0,0,9,0,0,10053.11,
+3169802,Turvolândia,MG,município,19,1,1,12,0,1,20339.31,
+1600204,Calçoene,AP,município,18,0,0,18,0,0,161546.2,
+4105201,Cerro Azul,PR,município,18,0,0,15,0,0,24947.97,
+2604700,Correntes,PE,município,18,0,0,15,0,0,26824.12,
+2604809,Cortês,PE,município,18,0,0,5,0,0,8662.59,
+2910305,Elísio Medrado,BA,município,18,0,0,10,0,0,19081.42,
+2915601,Itamaraju,BA,município,18,0,5,15,0,5,24638.64,
+5211503,Itumbiara,GO,município,18,0,0,14,0,0,26527.83,
+2704500,Maragogi,AL,município,18,0,0,11,0,0,20776.63,
+5200902,Amorinópolis,GO,município,17,0,0,13,0,0,22889.57,
+4203303,Campo Alegre,SC,município,17,0,0,7,0,0,13913.85,
+2916401,Itapetinga,BA,município,17,0,0,13,0,0,18898.33,
+3203056,Jaguaré,ES,município,17,0,1,12,0,1,4711.18,
+2922409,Mutuípe,BA,município,17,0,0,9,0,0,13211.27,
+1715754,Palmeirópolis,TO,município,17,0,0,12,0,0,38698.3,
+5217104,Piracanjuba,GO,município,17,0,0,14,0,0,22611.51,
+2708105,Santana do Mundaú,AL,município,17,0,0,12,0,0,22970.03,
+5205109,Catalão,GO,município,16,0,0,11,0,0,15354.46,
+5208509,Goiandira,GO,município,16,0,0,16,0,0,24470.41,
+2205508,José de Freitas,PI,município,16,0,0,11,0,0,20939.31,
+2920007,Maiquinique,BA,município,16,0,0,8,0,0,12593.38,
+2932903,Valença,BA,município,16,0,0,8,0,0,15843.65,
+3500402,Águas da Prata,SP,município,16,0,0,11,0,0,905.21,
+2905206,Caetité,BA,município,15,0,0,14,0,0,19262.31,
+5206602,Cumari,GO,município,15,0,0,9,0,0,10614.12,
+2912707,Ibirapitanga,BA,município,15,0,0,13,0,0,24299.98,
+5211602,Ivolândia,GO,município,15,0,0,8,0,0,14240.48,
+5212006,Jaupaci,GO,município,15,0,0,13,0,0,24613.02,
+2918308,Jitaúna,BA,município,15,0,0,9,0,0,16858.26,
+5214903,Nova Roma,GO,município,15,0,3,13,0,3,16979.56,
+5217203,Piranhas,GO,município,15,0,0,15,0,0,22157.78,
+2614105,Sertânia,PE,município,15,0,0,13,0,0,25835.45,
+5220603,Silvânia,GO,município,15,0,0,9,0,0,15151.53,
+3304755,São Francisco de Itabapoana,RJ,município,15,1,0,15,1,0,22551.04,
+2929404,São Miguel das Matas,BA,município,15,0,0,9,0,0,15088.1,
+2907202,Casa Nova,BA,município,14,0,0,10,0,0,17381.37,
+2607208,Ipojuca,PE,município,14,0,0,10,0,0,13636.05,
+2931053,Tanque Novo,BA,município,14,0,0,11,0,0,21051.73,
+2601300,Barra de Guabiraba,PE,município,13,0,0,6,0,0,8883.81,
+3114303,Carmo do Paranaíba,MG,município,13,0,0,11,0,0,14625.61,
+2701902,Chã Preta,AL,município,13,0,0,7,0,0,11516.83,
+2913507,Iguaí,BA,município,13,0,0,10,0,0,11566.08,
+2703502,Jacuípe,AL,município,13,0,0,8,0,0,14739.83,
+3137502,Lagoa Formosa,MG,município,13,0,0,10,0,0,12393.38,
+2205565,Lagoa do Barro do Piauí,PI,município,13,0,0,7,0,0,7296.36,
+2918803,Laje,BA,município,13,0,0,5,0,0,9235.66,
+5213756,Montividiu,GO,município,13,0,0,8,0,0,15381.59,
+2922102,Mundo Novo,BA,município,13,0,0,7,0,0,13806.63,
+1400472,Rorainópolis,RR,município,13,0,0,7,0,0,47312.67,
+2414407,Touros,RN,município,13,0,0,12,0,0,18497.61,
+2601409,Barreiros,PE,município,12,0,0,7,0,0,12966.65,
+1100452,Buritis,RO,município,12,0,0,11,0,0,64086.81,
+2916302,Itapebi,BA,município,12,0,0,7,0,0,11514.2,
+2921450,Mirante,BA,município,12,0,0,9,0,0,16017.61,
+2922706,Nova Canaã,BA,município,12,0,0,7,0,0,9723.73,
+3148103,Patrocínio,MG,município,12,0,0,12,0,0,13148.04,
+3304201,Resende,RJ,município,12,0,0,9,0,0,17208.31,
+4319604,São Sepé,RS,município,12,0,0,12,0,0,22920.44,
+2900801,Alcobaça,BA,município,11,0,4,8,0,3,9024.37,
+2901957,Apuarema,BA,município,11,0,0,5,0,0,9439.71,
+2903409,Belmonte,BA,município,11,0,0,11,0,0,10722.0,
+5204250,Cachoeira Dourada,GO,município,11,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+5204508,Caldas Novas,GO,município,11,0,0,11,0,0,16941.59,
+3119005,Cordislândia,MG,município,11,3,2,7,2,0,10821.28,
+2912301,Ibicuí,BA,município,11,0,0,8,0,0,15590.89,
+3537800,Piedade,SP,município,11,0,0,11,0,0,20485.72,
+2925402,Potiraguá,BA,município,11,0,0,8,0,0,11419.94,
+2925956,Rafael Jambeiro,BA,município,11,0,0,7,0,0,8507.82,
+3162005,São Gonçalo do Sapucaí,MG,município,11,4,1,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+3162104,São Gotardo,MG,município,11,0,0,8,0,0,3243.88,
+2514404,São José de Espinharas,PB,município,11,0,0,11,0,0,15684.35,
+1400605,São Luiz do Anauá,RR,município,11,0,0,7,0,0,45986.29,
+2313302,Tauá,CE,município,11,0,0,11,0,0,4911.86,
+4100301,Agudos do Sul,PR,município,10,0,0,6,0,0,10124.6,
+5204557,Caldazinha,GO,município,10,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+4104204,Campo Largo,PR,município,10,0,0,8,0,0,11212.58,
+2906303,Canavieiras,BA,município,10,0,0,9,0,0,11721.22,
+4302808,Caçapava do Sul,RS,município,10,0,0,8,0,0,15876.05,
+4205803,Garuva,SC,município,10,0,0,5,0,0,9117.85,
+2205557,Lagoa Alegre,PI,município,10,0,0,8,0,0,14895.74,
+2919504,Livramento de Nossa Senhora,BA,município,10,0,0,10,0,0,19632.65,
+5214606,Niquelândia,GO,município,10,0,0,5,0,0,8793.85,
+3550803,São Sebastião da Grama,SP,município,10,0,0,7,0,0,2331.0,
+2933174,Varzedo,BA,município,10,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+2901205,Anagé,BA,município,9,0,0,5,0,0,8263.85,
+5203500,Bom Jesus de Goiás,GO,município,9,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+2800704,Brejo Grande,SE,município,9,0,0,6,0,0,8899.5,
+1100700,Campo Novo de Rondônia,RO,município,9,0,0,6,0,0,26959.49,
+3111507,Campos Altos,MG,município,9,0,0,6,0,0,6621.26,
+3513900,Divinolândia,SP,município,9,0,0,6,0,0,5927.88,
+2203453,Dom Inocêncio,PI,município,9,0,0,6,0,0,5371.49,
+3124302,Espinosa,MG,município,9,0,0,7,0,0,6858.08,
+3125952,Fervedouro,MG,município,9,0,0,7,0,0,9968.57,
+2915205,Itagibá,BA,município,9,0,0,5,0,0,9505.89,
+5104609,Itiquira,MT,município,9,0,0,9,0,0,83230.93,
+3134707,Jacinto,MG,município,9,0,0,6,0,0,9924.95,
+1100122,Ji-Paraná,RO,município,9,0,0,6,0,0,48677.31,
+2608206,Joaquim Nabuco,PE,município,9,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+3139003,Machado,MG,município,9,2,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+3139250,Mamonas,MG,município,9,0,0,5,0,0,7423.82,
+3141306,Medeiros,MG,município,9,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+5213053,Mimoso de Goiás,GO,município,9,0,0,8,0,0,13520.61,
+2922003,Mucuri,BA,município,9,0,0,9,0,0,15334.43,
+2206753,Nossa Senhora de Nazaré,PI,município,9,0,0,8,0,0,15999.98,
+2923001,Nova Viçosa,BA,município,9,0,1,7,0,1,3171.41,
+2610004,Palmares,PE,município,9,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+5217401,Pires do Rio,GO,município,9,0,0,6,0,0,8133.97,
+2611408,Primavera,PE,município,9,0,0,5,0,0,4760.41,
+2410405,Pureza,RN,município,9,0,0,6,0,0,7628.44,
+3542602,Registro,SP,município,9,0,0,8,0,0,11121.54,
+3156908,Sacramento,MG,município,9,0,0,6,0,0,9654.44,
+3159704,Santa Rosa da Serra,MG,município,9,0,0,7,0,0,12725.45,
+5219712,Santo Antônio da Barra,GO,município,9,0,0,5,0,0,8248.07,
+2614204,Sirinhaém,PE,município,9,0,0,6,0,0,8595.51,
+3101706,Almenara,MG,município,8,0,0,6,0,0,10503.52,
+3103702,Araponga,MG,município,8,0,0,5,0,0,6953.98,
+4303004,Cachoeira do Sul,RS,município,8,0,0,6,0,0,11690.62,
+3510203,Capão Bonito,SP,município,8,0,0,6,0,0,9824.98,
+3115458,Catuji,MG,município,8,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+4128633,Doutor Ulysses,PR,município,8,0,0,7,0,0,12041.31,
+2912905,Ibirataia,BA,município,8,0,0,5,0,0,6705.29,
+3129905,Ibitiúra de Minas,MG,município,8,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+2919702,Macarani,BA,município,8,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+3141207,Matutina,MG,município,8,0,0,6,0,0,2555.67,
+3146008,Ouro Fino,MG,município,8,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+2923605,Paramirim,BA,município,8,0,0,6,0,0,11971.27,
+2611309,Pombos,PE,município,8,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+3152204,Porteirinha,MG,município,8,0,0,6,0,0,9856.44,
+2930154,Serra do Ramalho,BA,município,8,0,0,6,0,0,11665.53,
+3167400,Silvianópolis,MG,município,8,3,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+1400506,São João da Baliza,RR,município,8,0,0,6,0,0,46132.5,
+5221080,Teresina de Goiás,GO,município,8,0,0,7,0,0,12061.18,
+2709301,União dos Palmares,AL,município,8,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+2709400,Viçosa,AL,município,8,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+2900603,Aiquara,BA,município,7,0,0,5,0,0,9172.99,
+2301505,Arneiroz,CE,município,7,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+3108404,Botelhos,MG,município,7,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+2302800,Canindé,CE,município,7,0,0,6,0,0,9901.91,
+4104659,Carambeí,PR,município,7,0,0,7,0,0,3635.71,
+5206404,Crixás,GO,município,7,0,0,7,0,0,13434.79,
+3119807,Córrego Danta,MG,município,7,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+2910008,Dário Meira,BA,município,7,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+2605202,Escada,PE,município,7,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+2606408,Gravatá,PE,município,7,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+1101104,Itapuã do Oeste,RO,município,7,0,0,5,0,0,7494.21,
+3134608,Jaboticatubas,MG,município,7,0,0,6,0,0,9750.81,
+3135506,Jequeri,MG,município,7,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+4209102,Joinville,SC,município,7,0,0,5,0,0,7542.67,
+2918753,Lagoa Real,BA,município,7,0,0,5,0,0,7463.47,
+3145604,Oliveira,MG,município,7,0,0,7,0,0,7881.38,
+1100155,Ouro Preto do Oeste,RO,município,7,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+2707602,Quebrangulo,AL,município,7,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+2927200,Ruy Barbosa,BA,município,7,0,0,6,0,0,11832.9,
+3157005,Salinas,MG,município,7,0,0,7,0,0,10518.35,
+3160405,Santo Antônio do Monte,MG,município,7,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+2929057,São Félix do Coribe,BA,município,7,0,0,5,0,0,8986.32,
+2210409,São Miguel do Tapuio,PI,município,7,0,0,6,0,0,10569.41,
+2515203,São Sebastião do Umbuzeiro,PB,município,7,0,0,5,0,0,9298.11,
+4127882,Tunas do Paraná,PR,município,7,0,0,6,0,0,8772.3,
+3170107,Uberaba,MG,município,7,0,0,6,0,0,11897.76,
+2933604,Xique-Xique,BA,município,7,0,0,6,0,0,11681.33,
+1702406,Arraias,TO,município,6,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+3105301,Bandeira do Sul,MG,município,6,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+2602001,Bodocó,PE,município,6,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+5203807,Britânia,GO,município,6,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+2904803,Caatiba,BA,município,6,0,0,5,0,0,5203.23,
+3508702,Caconde,SP,município,6,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+5204656,Campinaçu,GO,município,6,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+3114709,Carvalhópolis,MG,município,6,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+2202604,Castelo do Piauí,PI,município,6,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+5205521,Colinas do Sul,GO,município,6,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+3117009,Comercinho,MG,município,6,0,0,5,0,0,6953.15,
+3201605,Conceição da Barra,ES,município,6,0,0,6,0,0,3367.29,
+5205901,Corumbaíba,GO,município,6,0,0,5,0,0,7603.33,
+3122454,Divisópolis,MG,município,6,0,0,5,0,0,9757.64,
+3127701,Governador Valadares,MG,município,6,0,0,5,0,0,9361.94,
+3522653,Itapirapuã Paulista,SP,município,6,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+5212303,Leopoldo de Bulhões,GO,município,6,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+4114302,Mandirituba,PR,município,6,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+3142908,Monte Azul,MG,município,6,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+5214804,Nova Aurora,GO,município,6,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+4119905,Ponta Grossa,PR,município,6,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+5217708,Pontalina,GO,município,6,0,0,6,0,0,9141.75,
+1100205,Porto Velho,RO,município,6,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+5218508,Quirinópolis,GO,município,6,0,0,5,0,0,9990.73,
+2611804,Ribeirão,PE,município,6,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+3543006,Ribeirão Branco,SP,município,6,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+4122206,Rio Branco do Sul,PR,município,6,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+3155504,Rio Paranaíba,MG,município,6,0,0,5,0,0,8503.18,
+5219258,Santa Fé de Goiás,GO,município,6,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+4215901,São Bonifácio,SC,município,6,0,0,5,0,0,8579.44,
+3164308,São Roque de Minas,MG,município,6,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+3168309,Taquaraçu de Minas,MG,município,6,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+5221304,Três Ranchos,GO,município,6,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+2932804,Utinga,BA,município,6,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+2301703,Aurora,CE,município,5,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+2902906,Barra do Choça,BA,município,5,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+3108701,Brás Pires,MG,município,5,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+2402006,Caicó,RN,município,5,0,0,5,0,0,9552.85,
+2202208,Campo Maior,PI,município,5,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+3112604,Capinópolis,MG,município,5,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+5205000,Carmo do Rio Verde,GO,município,5,0,0,5,0,0,8410.42,
+2404408,Grossos,RN,município,5,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+3520301,Iguape,SP,município,5,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+2802700,Ilha das Flores,SE,município,5,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+2914703,Itaberaba,BA,município,5,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+2914802,Itabuna,BA,município,5,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+2915700,Itamari,BA,município,5,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+3133204,Itanhomi,MG,município,5,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+3137106,Lagamar,MG,município,5,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+5212501,Luziânia,GO,município,5,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+3141405,Medina,MG,município,5,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+1504703,Moju,PA,município,5,0,0,5,0,0,49734.95,
+2609402,Moreno,PE,município,5,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+2921708,Morro do Chapéu,BA,município,5,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+3532827,Nova Campina,SP,município,5,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+3148707,Pedra Azul,MG,município,5,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+2409605,Pedra Preta,RN,município,5,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+4314605,Piratini,RS,município,5,0,0,5,0,0,8126.86,
+1600550,Pracuúba,AP,município,5,0,0,5,0,0,12488.49,
+2208650,Queimada Nova,PI,município,5,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+2928307,Santanópolis,BA,município,5,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+5107800,Santo Antônio de Leverger,MT,município,5,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+3161700,São Gonçalo do Abaeté,MG,município,5,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+5107354,São José do Xingu,MT,município,5,0,0,5,0,0,42839.5,
+3168408,Tarumirim,MG,município,5,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+2932309,Ubatã,BA,município,5,0,0,,,,,Menos de 5 processos alocados aqui: somados em 'outros municípios'
+,outros municípios (MG),MG,grupo,168,7,1,186,10,1,281747.28,"112 municípios com menos de 5 processos cada; em 'processos', cada um contado uma vez"
+,outros municípios (BA),BA,grupo,97,0,2,95,0,1,132238.7,"59 municípios com menos de 5 processos cada; em 'processos', cada um contado uma vez"
+,outros municípios (GO),GO,grupo,80,0,0,94,0,0,140085.27,"46 municípios com menos de 5 processos cada; em 'processos', cada um contado uma vez"
+,outros municípios (PE),PE,grupo,57,0,0,58,0,0,82729.78,"31 municípios com menos de 5 processos cada; em 'processos', cada um contado uma vez"
+,outros municípios (CE),CE,grupo,46,0,0,48,0,0,64893.52,"35 municípios com menos de 5 processos cada; em 'processos', cada um contado uma vez"
+,outros municípios (PB),PB,grupo,43,1,0,38,1,0,38199.3,"40 municípios com menos de 5 processos cada; em 'processos', cada um contado uma vez"
+,outros municípios (RN),RN,grupo,42,0,0,37,0,0,50854.84,"37 municípios com menos de 5 processos cada; em 'processos', cada um contado uma vez"
+,outros municípios (ES),ES,grupo,39,2,0,34,2,0,16609.94,"21 municípios com menos de 5 processos cada; em 'processos', cada um contado uma vez"
+,outros municípios (PI),PI,grupo,38,0,0,34,0,0,56043.79,"30 municípios com menos de 5 processos cada; em 'processos', cada um contado uma vez"
+,outros municípios (SP),SP,grupo,36,0,0,38,0,0,57017.6,"27 municípios com menos de 5 processos cada; em 'processos', cada um contado uma vez"
+,outros municípios (TO),TO,grupo,30,0,0,31,0,0,162258.79,"16 municípios com menos de 5 processos cada; em 'processos', cada um contado uma vez"
+,"outros municípios (AM, AP, MA, PA, SE)",,grupo,27,0,0,20,0,0,47745.84,"19 municípios com menos de 5 processos cada; em 'processos', cada um contado uma vez"
+,outros municípios (RJ),RJ,grupo,27,1,0,22,0,0,23734.61,"17 municípios com menos de 5 processos cada; em 'processos', cada um contado uma vez"
+,outros municípios (RO),RO,grupo,24,0,0,29,0,0,115701.44,"14 municípios com menos de 5 processos cada; em 'processos', cada um contado uma vez"
+,outros municípios (MT),MT,grupo,22,0,0,25,0,0,144615.9,"15 municípios com menos de 5 processos cada; em 'processos', cada um contado uma vez"
+,outros municípios (AL),AL,grupo,20,0,0,20,0,0,31575.51,"12 municípios com menos de 5 processos cada; em 'processos', cada um contado uma vez"
+,outros municípios (PR),PR,grupo,20,0,0,23,0,0,31925.6,"13 municípios com menos de 5 processos cada; em 'processos', cada um contado uma vez"
+,outros municípios (SC),SC,grupo,11,0,0,8,0,0,8877.09,"10 municípios com menos de 5 processos cada; em 'processos', cada um contado uma vez"
+,outros municípios (RS),RS,grupo,10,0,0,6,0,0,9386.15,"8 municípios com menos de 5 processos cada; em 'processos', cada um contado uma vez"
+,outros municípios (RR),RR,grupo,8,0,0,5,0,0,29293.01,"3 municípios com menos de 5 processos cada; em 'processos', cada um contado uma vez"
+,"processos protegidos, sem lugar publicado",,protegidos,615,,,615,,,1249386.48,"Pessoas físicas, empresários individuais e empresas com nome de pessoa: só o total, sem o lugar, para proteger dados pessoais"

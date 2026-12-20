@@ -1,0 +1,74 @@
+/// Percentual dos pedidos em cada desfecho, 3 e 5 anos depois de entrar na etapa (capítulo 3, versão principal). Uma linha por etapa, prazo e desfecho; os desfechos de uma etapa e prazo somam 100.
+table Desfechos
+	lineageTag: 2f424cdc-e143-4071-9b2c-86d17cf54d3b
+
+	column Etapa
+		dataType: string
+		lineageTag: 02334e6e-2f6e-4b4e-b585-eace7b55816f
+		summarizeBy: none
+		sourceColumn: Etapa
+
+	column 'Descrição da etapa'
+		dataType: string
+		lineageTag: 3bcb8b67-d03f-4c52-b221-3fc2c2ed864f
+		summarizeBy: none
+		sourceColumn: Descrição da etapa
+		sortByColumn: Etapa
+
+	column 'Anos depois'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3c8beaab-0937-432a-bda3-fd8c2a64fc2a
+		summarizeBy: none
+		sourceColumn: Anos depois
+
+	column 'Entraram na etapa'
+		dataType: double
+		isHidden
+		lineageTag: 6301ade2-b971-4f0a-9b15-6a2174f81f94
+		summarizeBy: none
+		sourceColumn: Entraram na etapa
+
+	column 'Ainda acompanhados'
+		dataType: double
+		isHidden
+		lineageTag: d2405204-1306-4ad8-9c6f-4a005147d4a5
+		summarizeBy: none
+		sourceColumn: Ainda acompanhados
+
+	column Desfecho
+		dataType: string
+		lineageTag: eb0eca6e-20cf-4f20-89ae-b73df79540e6
+		summarizeBy: none
+		sourceColumn: Desfecho
+		sortByColumn: 'Ordem do desfecho'
+
+	column Percentual
+		dataType: double
+		isHidden
+		lineageTag: e0769904-835b-4eb6-92f5-7143e56b28f4
+		summarizeBy: none
+		sourceColumn: Percentual
+
+	column 'Ordem do desfecho'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 7766bc15-86d2-4e81-aac8-748ec148b913
+		summarizeBy: none
+		sourceColumn: Ordem do desfecho
+
+	partition Desfechos = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "c3_06_composicao_100.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Nomes = Table.RenameColumns(Table.SelectColumns(Cabecalho, {"versao", "etapa", "descricao", "anos", "n", "n_em_risco", "pct_avanco", "pct_saida", "pct_relatorio_negativo", "pct_relatorio_nao_aprovado", "pct_outro_encerramento", "pct_ainda_na_etapa"}), {{"etapa", "Etapa"}, {"descricao", "Descrição da etapa"}, {"anos", "Anos depois"}, {"n", "Entraram na etapa"}, {"n_em_risco", "Ainda acompanhados"}, {"pct_avanco", "avançou"}, {"pct_saida", "saída"}, {"pct_relatorio_negativo", "relatório negativo"}, {"pct_relatorio_nao_aprovado", "relatório não aprovado"}, {"pct_outro_encerramento", "outro encerramento"}, {"pct_ainda_na_etapa", "ainda na etapa"}}),
+				    Principal = Table.RemoveColumns(Table.SelectRows(Nomes, each [versao] = "principal"), {"versao"}),
+				    Linhas = Table.UnpivotOtherColumns(Principal, {"Etapa", "Descrição da etapa", "Anos depois", "Entraram na etapa", "Ainda acompanhados"}, "Desfecho", "Percentual"),
+				    ComOrdem = Table.AddColumn(Linhas, "Ordem do desfecho", each List.PositionOf({"avançou", "ainda na etapa", "saída", "relatório negativo", "relatório não aprovado", "outro encerramento"}, [Desfecho]) + 1),
+				    Tipos = Table.TransformColumnTypes(ComOrdem, {{"Etapa", type text}, {"Descrição da etapa", type text}, {"Anos depois", Int64.Type}, {"Entraram na etapa", type number}, {"Ainda acompanhados", type number}, {"Desfecho", type text}, {"Percentual", type number}, {"Ordem do desfecho", Int64.Type}}, "en-US")
+				in
+				    Tipos
+

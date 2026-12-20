@@ -1,0 +1,85 @@
+{
+ "pagina": {},
+ "abas": [
+  {
+   "aba": "Início",
+   "pagina": "00_inicio",
+   "x": 651.8,
+   "y": 10,
+   "largura": 37.8,
+   "altura": 38
+  },
+  {
+   "aba": "Mundo",
+   "pagina": "01_mundo",
+   "x": 699.6,
+   "y": 10,
+   "largura": 46.1,
+   "altura": 38
+  },
+  {
+   "aba": "Fases",
+   "pagina": "02_fases",
+   "x": 755.7,
+   "y": 10,
+   "largura": 40.2,
+   "altura": 38
+  },
+  {
+   "aba": "Tempo",
+   "pagina": "03_tempo",
+   "x": 805.9,
+   "y": 10,
+   "largura": 45.3,
+   "altura": 38
+  },
+  {
+   "aba": "Controle",
+   "pagina": "04_controle",
+   "x": 861.2,
+   "y": 10,
+   "largura": 54.3,
+   "altura": 38
+  },
+  {
+   "aba": "Onde",
+   "pagina": "05_onde",
+   "x": 925.5,
+   "y": 10,
+   "largura": 37.7,
+   "altura": 38
+  },
+  {
+   "aba": "Territórios",
+   "pagina": "06_territorios",
+   "x": 973.2,
+   "y": 10,
+   "largura": 63.7,
+   "altura": 38
+  },
+  {
+   "aba": "Mercado",
+   "pagina": "07_mercado",
+   "x": 1046.8,
+   "y": 10,
+   "largura": 55.8,
+   "altura": 38
+  },
+  {
+   "aba": "Conclusão",
+   "pagina": "08_conclusao",
+   "x": 1112.6,
+   "y": 10,
+   "largura": 64.9,
+   "altura": 38
+  },
+  {
+   "aba": "Método",
+   "pagina": "09_metodo",
+   "x": 1187.5,
+   "y": 10,
+   "largura": 49.5,
+   "altura": 38
+  }
+ ]
+}

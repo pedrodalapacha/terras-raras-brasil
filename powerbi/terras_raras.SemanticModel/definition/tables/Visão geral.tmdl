@@ -1,0 +1,39 @@
+/// Uma linha com os totais do país (capítulo 2).
+table 'Visão geral'
+	isHidden
+	lineageTag: 83c0bd9c-442d-4eff-b31a-44dd2614abc2
+
+	column 'Área requerida (milhões de ha)'
+		dataType: double
+		isHidden
+		lineageTag: c8be3ee9-166a-4d48-ba6f-8a7bc41fbefd
+		summarizeBy: none
+		sourceColumn: Área requerida (milhões de ha)
+
+	column 'UFs com processo'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 8711bb3c-dd8a-470e-a1d7-5097d36d555e
+		summarizeBy: none
+		sourceColumn: UFs com processo
+
+	column 'Municípios com processo'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 29ba59f9-2f16-40b3-8eeb-8fad480a97e4
+		summarizeBy: none
+		sourceColumn: Municípios com processo
+
+	partition 'Visão geral' = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "c2_01_visao_geral.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Nomes = Table.RenameColumns(Table.SelectColumns(Cabecalho, {"area_requerida_milhoes_ha", "ufs_com_processo", "municipios_com_processo"}), {{"area_requerida_milhoes_ha", "Área requerida (milhões de ha)"}, {"ufs_com_processo", "UFs com processo"}, {"municipios_com_processo", "Municípios com processo"}}),
+				    Tipos = Table.TransformColumnTypes(Nomes, {{"Área requerida (milhões de ha)", type number}, {"UFs com processo", Int64.Type}, {"Municípios com processo", Int64.Type}}, "en-US")
+				in
+				    Tipos
+

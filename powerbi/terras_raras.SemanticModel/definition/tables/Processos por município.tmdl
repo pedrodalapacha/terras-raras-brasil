@@ -1,0 +1,85 @@
+/// Processos por município, já somados. Cada processo é atribuído a um município. Os que têm menos de 5 estão em "outros municípios" da UF, e os 615 protegidos, em uma linha sem lugar. Não responde aos filtros de processo.
+table 'Processos por município'
+	lineageTag: 224fc65b-0f11-4a9e-922b-0a55d531da4f
+
+	/// Chave do mapa, em texto. Em branco nas linhas somadas.
+	column 'Código IBGE'
+		dataType: string
+		lineageTag: db7ce53e-ae61-45c5-b2a5-4e7086f4b422
+		summarizeBy: none
+		sourceColumn: Código IBGE
+
+	column 'Nome do município'
+		dataType: string
+		isHidden
+		lineageTag: baab08d5-9f78-45a9-8eac-9762df4e104e
+		summarizeBy: none
+		sourceColumn: Nome do município
+
+	column UF
+		dataType: string
+		lineageTag: 310c4c27-d3d9-4ae2-873b-32db890a1a83
+		summarizeBy: none
+		sourceColumn: UF
+
+	/// município, grupo ou protegidos.
+	column 'Tipo de linha'
+		dataType: string
+		lineageTag: 71b57503-a82d-438b-a6f4-9866c99ff4c8
+		summarizeBy: none
+		sourceColumn: Tipo de linha
+
+	/// Conta o processo em cada lugar onde ele está. A soma das linhas passa do total.
+	column 'Processos que tocam'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: b47ed989-277a-42e6-8c65-491e90237fc1
+		summarizeBy: none
+		sourceColumn: Processos que tocam
+
+	/// Cada processo conta uma vez, no lugar com a maior parte do polígono.
+	column 'Processos atribuídos'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: f5809096-115c-41dc-8e13-2f2310e0d964
+		summarizeBy: none
+		sourceColumn: Processos atribuídos
+
+	/// Segue a atribuição. Áreas pedidas podem se sobrepor.
+	column 'Área requerida (ha)'
+		dataType: double
+		isHidden
+		formatString: #,##0
+		lineageTag: f225a37c-c934-44f5-a511-3aeeb381116c
+		summarizeBy: none
+		sourceColumn: Área requerida (ha)
+
+	column Observação
+		dataType: string
+		lineageTag: f88ef271-a4e3-469b-a451-ed082269b85d
+		summarizeBy: none
+		sourceColumn: Observação
+
+	/// Com a sigla da UF, porque há nomes repetidos.
+	column Município
+		dataType: string
+		lineageTag: a8d2ceac-cdd0-4e64-ade1-81696dbdd200
+		summarizeBy: none
+		sourceColumn: Município
+
+	partition 'Processos por município' = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "c7_05_processos_municipio.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Nomes = Table.RenameColumns(Table.SelectColumns(Cabecalho, {"codigo_ibge", "municipio", "uf", "tipo_linha", "processos", "processos_alocados", "area_requerida_ha", "observacao"}), {{"codigo_ibge", "Código IBGE"}, {"municipio", "Nome do município"}, {"uf", "UF"}, {"tipo_linha", "Tipo de linha"}, {"processos", "Processos que tocam"}, {"processos_alocados", "Processos atribuídos"}, {"area_requerida_ha", "Área requerida (ha)"}, {"observacao", "Observação"}}),
+				    // célula vazia é "não informado", e não zero
+				    Vazios = Table.ReplaceValue(Nomes, "", null, Replacer.ReplaceValue, Table.ColumnNames(Nomes)),
+				    Tipos = Table.TransformColumnTypes(Vazios, {{"Código IBGE", type text}, {"Nome do município", type text}, {"UF", type text}, {"Tipo de linha", type text}, {"Processos que tocam", Int64.Type}, {"Processos atribuídos", Int64.Type}, {"Área requerida (ha)", type number}, {"Observação", type text}}, "en-US"),
+				    ComRotulo = Table.AddColumn(Tipos, "Município", each if [Tipo de linha] = "município" then [Nome do município] & " (" & [UF] & ")" else [Nome do município], type text)
+				in
+				    ComRotulo
+

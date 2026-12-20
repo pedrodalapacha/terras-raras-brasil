@@ -1,0 +1,45 @@
+/// Um código NCM por linha. Filtra as duas tabelas de exportação e Comércio por produto.
+table 'Produto exportado'
+	lineageTag: 1c240d6d-2eaa-4978-924f-1322dc386c38
+
+	column NCM
+		dataType: string
+		lineageTag: 77794cde-e357-4dd9-b9ee-da491f6089d3
+		summarizeBy: none
+		sourceColumn: NCM
+
+	column Produto
+		dataType: string
+		lineageTag: ea43852a-af20-46e1-a37d-84da18ee6640
+		summarizeBy: none
+		sourceColumn: Produto
+
+	/// Nome curto para gráfico e filtro. O 8505.11.00 avisa que inclui ímãs sem terras raras.
+	column 'Produto (nome curto)'
+		dataType: string
+		lineageTag: 1748e36c-5b9e-4b06-b841-85135104b9c0
+		summarizeBy: none
+		sourceColumn: Produto (nome curto)
+
+	partition 'Produto exportado' = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "c4_comex_mesmo_periodo_pais.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Distintos = Table.Distinct(Table.SelectColumns(Cabecalho, {"ncm", "descricao"}), {"ncm"}),
+				    Nomes = Table.RenameColumns(Distintos, {{"ncm", "NCM"}, {"descricao", "Produto"}}),
+				    Tipos = Table.TransformColumnTypes(Nomes, {{"NCM", type text}, {"Produto", type text}}),
+				    Curtos = [
+				        #"25309030" = "Minério de terras raras (2530.90.30)",
+				        #"28053010" = "Mischmetal, liga de cério (2805.30.10)",
+				        #"28461010" = "Óxido cérico (2846.10.10)",
+				        #"28461090" = "Outros compostos de cério (2846.10.90)",
+				        #"28469020" = "Cloretos de terras raras (2846.90.20)",
+				        #"28469090" = "Outros compostos de terras raras (2846.90.90)",
+				        #"85051100" = "Ímãs de metal, inclui ímãs sem terras raras (8505.11.00)"
+				    ],
+				    ComCurto = Table.AddColumn(Tipos, "Produto (nome curto)", each Record.FieldOrDefault(Curtos, [NCM], [Produto]), type text)
+				in
+				    ComCurto
+

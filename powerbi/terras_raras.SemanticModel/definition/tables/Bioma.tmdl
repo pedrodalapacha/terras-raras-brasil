@@ -1,0 +1,29 @@
+/// Processos por bioma (capítulo 5). Soma 4.376: 6 processos não têm polígono. Não cruza com as outras tabelas.
+table Bioma
+	lineageTag: 4d49bfb0-fa61-46e8-9953-ba9111445863
+
+	column Bioma
+		dataType: string
+		lineageTag: 34320880-9d2b-4110-a750-eb9d3ba2b7ac
+		summarizeBy: none
+		sourceColumn: Bioma
+
+	column Processos
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: a08fafd1-000c-41f3-994b-5ee18b9c701e
+		summarizeBy: none
+		sourceColumn: Processos
+
+	partition Bioma = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "c5_biomas.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Nomes = Table.RenameColumns(Table.SelectColumns(Cabecalho, {"bioma", "processos"}), {{"bioma", "Bioma"}, {"processos", "Processos"}}),
+				    Tipos = Table.TransformColumnTypes(Nomes, {{"Bioma", type text}, {"Processos", Int64.Type}}, "en-US")
+				in
+				    Tipos
+

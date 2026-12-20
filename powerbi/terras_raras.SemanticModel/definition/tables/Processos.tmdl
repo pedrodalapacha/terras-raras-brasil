@@ -1,0 +1,96 @@
+/// Uma linha por processo de empresa publicado em detalhe (3.767). Não inclui os 615 protegidos, que estão somados em Protegidos.
+table Processos
+	lineageTag: 7ca2be45-a814-4179-aff9-001361a6e2a9
+
+	/// Número do processo na ANM.
+	column Processo
+		dataType: string
+		lineageTag: cc8fd30a-5c8e-4253-89f5-6f4c6fba1252
+		summarizeBy: none
+		sourceColumn: Processo
+
+	/// Fase no SCM, só dos processos detalhados. Para totais, usar Fase[Fase agrupada].
+	column Fase
+		dataType: string
+		lineageTag: cc32f662-dd16-4a86-afc0-2819f69eaff8
+		summarizeBy: none
+		sourceColumn: Fase
+
+	column 'Fase agrupada'
+		dataType: string
+		isHidden
+		lineageTag: dee5f540-c7ae-4b2b-a125-65194d049def
+		summarizeBy: none
+		sourceColumn: Fase agrupada
+
+	column 'Ano de protocolo'
+		dataType: int64
+		formatString: 0
+		lineageTag: b947a643-8895-41f1-8c80-d8b4042efe1b
+		summarizeBy: none
+		sourceColumn: Ano de protocolo
+
+	column 'Faixa do ano de protocolo'
+		dataType: string
+		isHidden
+		lineageTag: bb1b4a0e-b59d-4218-9d62-d50af9841b7c
+		summarizeBy: none
+		sourceColumn: Faixa do ano de protocolo
+
+	column 'Raiz do CNPJ ou código'
+		dataType: string
+		isHidden
+		lineageTag: 151e9e96-f226-4c0f-860c-4f10bb5830ea
+		summarizeBy: none
+		sourceColumn: Raiz do CNPJ ou código
+
+	column 'Terra rara é a principal (SIGMINE)'
+		dataType: string
+		lineageTag: c7f838f7-5f5a-4b0e-9884-0f61bd2c7c13
+		summarizeBy: none
+		sourceColumn: Terra rara é a principal (SIGMINE)
+
+	column 'Coincide com algum território'
+		dataType: string
+		isHidden
+		lineageTag: 506edbd9-da1e-49e7-8a03-4e992f212f09
+		summarizeBy: none
+		sourceColumn: Coincide com algum território
+
+	column 'Coincide, sem contar APA'
+		dataType: string
+		lineageTag: d413e81c-c2b6-42b3-a2e4-69232f9743b2
+		summarizeBy: none
+		sourceColumn: Coincide, sem contar APA
+
+	column 'Coincide só com APA'
+		dataType: string
+		lineageTag: d9b2d85d-4d49-4b9b-9fab-91c06c2d8bf6
+		summarizeBy: none
+		sourceColumn: Coincide só com APA
+
+	column 'Coincide com TI, proteção integral ou quilombo'
+		dataType: string
+		lineageTag: fa826ca3-1fe8-451b-838f-df2bd04237bc
+		summarizeBy: none
+		sourceColumn: Coincide com TI, proteção integral ou quilombo
+
+	partition Processos = m
+		mode: import
+		source =
+				let
+				    Cabecalho = Table.PromoteHeaders(Planilha{[Item = "Base", Kind = "Sheet"]}[Data], [PromoteAllScalars = true]),
+				    Linhas = Table.SelectRows(Cabecalho, each [Processo] <> null),
+				    Colunas = Table.SelectColumns(Linhas, {"Processo", "Fase", "Ano de protocolo", "Raiz do CNPJ ou código", "Terra rara é a principal (SIGMINE)", "Coincide com algum território", "Coincide, sem contar APA", "Coincide só com APA", "Coincide com TI, proteção integral ou quilombo"}),
+				    // mesmo agrupamento de fases da aba Agregado
+				    FaseAgrupada = Table.AddColumn(Colunas, "Fase agrupada", each
+				        if List.Contains({"Requerimento de Pesquisa", "Disponibilidade"}, [Fase]) then "Requerimento de Pesquisa e Disponibilidade"
+				        else if List.Contains({"Apto para Disponibilidade", "Concessão de Lavra", "Requerimento de Lavra"}, [Fase]) then "Apto para Disponibilidade, Concessão de Lavra e Requerimento de Lavra"
+				        else [Fase]),
+				    Faixa = Table.AddColumn(FaseAgrupada, "Faixa do ano de protocolo", each if [Ano de protocolo] <= 2019 then "até 2019" else "2020 a 2026"),
+				    Tipos = Table.TransformColumnTypes(Faixa, {{"Processo", type text}, {"Fase", type text}, {"Fase agrupada", type text}, {"Ano de protocolo", Int64.Type}, {"Faixa do ano de protocolo", type text}, {"Raiz do CNPJ ou código", type text}, {"Terra rara é a principal (SIGMINE)", type text}, {"Coincide com algum território", type text}, {"Coincide, sem contar APA", type text}, {"Coincide só com APA", type text}, {"Coincide com TI, proteção integral ou quilombo", type text}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Exception
+

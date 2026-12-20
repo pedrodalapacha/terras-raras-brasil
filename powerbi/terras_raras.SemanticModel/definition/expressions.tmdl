@@ -1,0 +1,14 @@
+/// Pasta com a planilha pública e os CSVs autorizados, com a barra no fim. Trocar antes de atualizar.
+expression PastaDados = "C:\terras-raras-brasil\data\powerbi\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 5bb3a6c6-9626-437f-b358-d1ca534d6a55
+
+	annotation PBI_ResultType = Text
+
+/// Planilha pública da Fase 6. É a única planilha que o modelo lê.
+expression Planilha =
+		let
+		    Arquivo = Excel.Workbook(File.Contents(PastaDados & "terras_raras_conferencia_publica.xlsx"), null, true)
+		in
+		    Arquivo
+	lineageTag: 52b58d05-d0f3-4acf-9e18-bd9b924bb44c
+

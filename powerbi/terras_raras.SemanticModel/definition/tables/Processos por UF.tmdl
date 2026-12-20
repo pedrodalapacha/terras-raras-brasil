@@ -1,0 +1,76 @@
+/// Processos por UF, já somados. Cada processo é atribuído a uma UF. Tem uma linha para "outros estados" e uma para os 615 protegidos, sem lugar publicado. Não responde aos filtros de processo.
+table 'Processos por UF'
+	lineageTag: 408762e0-e354-46ec-8fe0-c1ea36db062c
+
+	/// Chave do mapa, em texto. Em branco nas linhas somadas.
+	column 'Código IBGE'
+		dataType: string
+		lineageTag: cf038a64-d1c1-494e-8167-30a89f582b32
+		summarizeBy: none
+		sourceColumn: Código IBGE
+
+	column UF
+		dataType: string
+		lineageTag: 3b7f826b-278e-423d-b989-47ccc39637db
+		summarizeBy: none
+		sourceColumn: UF
+
+	column Estado
+		dataType: string
+		lineageTag: 30d2a96d-e8cf-427e-8373-fa29aa5d1b78
+		summarizeBy: none
+		sourceColumn: Estado
+
+	/// UF, grupo ou protegidos.
+	column 'Tipo de linha'
+		dataType: string
+		lineageTag: 99363776-f968-4254-b92d-07310631da87
+		summarizeBy: none
+		sourceColumn: Tipo de linha
+
+	/// Conta o processo em cada lugar onde ele está. A soma das linhas passa do total.
+	column 'Processos que tocam'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 0e449680-6d15-48c5-b00b-998d8325feba
+		summarizeBy: none
+		sourceColumn: Processos que tocam
+
+	/// Cada processo conta uma vez, no lugar com a maior parte do polígono.
+	column 'Processos atribuídos'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 23950ff9-5a74-43ee-b0cb-0bdc24df714d
+		summarizeBy: none
+		sourceColumn: Processos atribuídos
+
+	/// Segue a atribuição. Áreas pedidas podem se sobrepor.
+	column 'Área requerida (ha)'
+		dataType: double
+		isHidden
+		formatString: #,##0
+		lineageTag: 67c2d5c8-3398-4859-a744-1204a3047f02
+		summarizeBy: none
+		sourceColumn: Área requerida (ha)
+
+	column Observação
+		dataType: string
+		lineageTag: aff351a2-ce10-4b92-b934-2f41dc634e78
+		summarizeBy: none
+		sourceColumn: Observação
+
+	partition 'Processos por UF' = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "c7_04_processos_uf.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Nomes = Table.RenameColumns(Table.SelectColumns(Cabecalho, {"codigo_ibge", "uf", "nome", "tipo_linha", "processos", "processos_alocados", "area_requerida_ha", "observacao"}), {{"codigo_ibge", "Código IBGE"}, {"uf", "UF"}, {"nome", "Estado"}, {"tipo_linha", "Tipo de linha"}, {"processos", "Processos que tocam"}, {"processos_alocados", "Processos atribuídos"}, {"area_requerida_ha", "Área requerida (ha)"}, {"observacao", "Observação"}}),
+				    // célula vazia é "não informado", e não zero
+				    Vazios = Table.ReplaceValue(Nomes, "", null, Replacer.ReplaceValue, Table.ColumnNames(Nomes)),
+				    Tipos = Table.TransformColumnTypes(Vazios, {{"Código IBGE", type text}, {"UF", type text}, {"Estado", type text}, {"Tipo de linha", type text}, {"Processos que tocam", Int64.Type}, {"Processos atribuídos", Int64.Type}, {"Área requerida (ha)", type number}, {"Observação", type text}}, "en-US")
+				in
+				    Tipos
+

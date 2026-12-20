@@ -1,0 +1,32 @@
+/// Fases agrupadas como na planilha pública. Filtra os processos detalhados e os protegidos.
+table Fase
+	lineageTag: c6d9f2fb-1a5c-4b1e-b233-81c7d869bec7
+
+	column 'Fase agrupada'
+		dataType: string
+		lineageTag: 2bee3739-75da-45d9-b702-d5724f4cbf4d
+		summarizeBy: none
+		sourceColumn: Fase agrupada
+		sortByColumn: 'Ordem da fase'
+
+	column 'Ordem da fase'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 7c6b1dba-6d5a-4c9d-8ef6-c9047c1a3e6c
+		summarizeBy: none
+		sourceColumn: Ordem da fase
+
+	partition Fase = m
+		mode: import
+		source =
+				let
+				    Ordem = {"Requerimento de Pesquisa e Disponibilidade", "Autorização de Pesquisa", "Direito de Requerer a Lavra", "Apto para Disponibilidade, Concessão de Lavra e Requerimento de Lavra", "Requerimento de Licenciamento", "Requerimento de Lavra Garimpeira", "Lavra Garimpeira"},
+				    // lista lida dos dados: uma fase nova aparece no fim, em vez de sumir
+				    Lista = List.Distinct(List.Combine({Processos[Fase agrupada], Protegidos[Fase agrupada]})),
+				    Tabela = Table.FromList(Lista, Splitter.SplitByNothing(), {"Fase agrupada"}),
+				    ComOrdem = Table.AddColumn(Tabela, "Ordem da fase", each let p = List.PositionOf(Ordem, [Fase agrupada]) in if p < 0 then 99 else p + 1),
+				    Tipos = Table.TransformColumnTypes(ComOrdem, {{"Fase agrupada", type text}, {"Ordem da fase", Int64.Type}})
+				in
+				    Tipos
+

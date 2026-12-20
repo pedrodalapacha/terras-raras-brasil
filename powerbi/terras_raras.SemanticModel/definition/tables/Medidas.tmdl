@@ -1,0 +1,814 @@
+/// Todas as medidas do modelo.
+table Medidas
+	lineageTag: 986d694d-a688-4fd7-a974-040d56d5d2ae
+
+	/// Processos de empresas publicados um a um. Responde a todos os filtros.
+	measure 'Processos detalhados' = COUNTROWS ( 'Processos' )
+		formatString: #,##0
+		displayFolder: 1 Totais
+		lineageTag: c262df15-409f-4d46-9cb6-3b7cee2d030e
+
+	/// Processos de pessoas físicas, empresários individuais e empresas com nome de pessoa, só somados. Responde a fase agrupada, faixa do ano e coincidência.
+	measure 'Processos protegidos' = SUM ( 'Protegidos'[Quantidade de processos] )
+		formatString: #,##0
+		displayFolder: 1 Totais
+		lineageTag: 56715f2c-bd20-4ce7-a7e8-0df2ab791997
+
+	/// Detalhados + protegidos. Responde só a fase agrupada, faixa do ano e coincidência; ignora os filtros que os protegidos não têm.
+	measure 'Processos (total)' =
+			VAR _detalhados =
+			    CALCULATE (
+			        [Processos detalhados],
+			        // tira os filtros que só existem nos detalhados e devolve os três que valem para os dois grupos
+			        REMOVEFILTERS ( 'Localização' ),
+			        REMOVEFILTERS ( 'Substância' ),
+			        REMOVEFILTERS ( 'Processos' ),
+			        VALUES ( 'Fase'[Fase agrupada] ),
+			        VALUES ( 'Faixa do ano'[Faixa do ano de protocolo] ),
+			        VALUES ( 'Coincidência'[Coincide com algum território] )
+			    )
+			RETURN
+			    _detalhados + [Processos protegidos]
+		formatString: #,##0
+		displayFolder: 1 Totais
+		lineageTag: 18505af5-bb68-4c31-932b-dddbdf59cd38
+
+	/// Quanto do total aparece em detalhe.
+	measure 'Processos detalhados (% do total)' = DIVIDE ( [Processos detalhados], [Processos (total)] )
+		formatString: 0.0%
+		displayFolder: 1 Totais
+		lineageTag: 52b762fa-4a3f-4548-9b00-ef2f59179d0a
+
+	/// Número fechado do capítulo 2. Não responde a filtro.
+	measure 'Área requerida (milhões de ha) (total)' = MAX ( 'Visão geral'[Área requerida (milhões de ha)] )
+		formatString: #,##0.00
+		displayFolder: 1 Totais
+		lineageTag: d575c5d8-4628-41cf-b811-9a32e7d671ce
+
+	/// Número fechado do capítulo 2. Não responde a filtro.
+	measure 'UFs com processo (total)' = MAX ( 'Visão geral'[UFs com processo] )
+		formatString: #,##0
+		displayFolder: 1 Totais
+		lineageTag: 779aacb8-7cc2-4115-8a3e-1d3113890e72
+
+	/// Número fechado do capítulo 2. Não responde a filtro.
+	measure 'Municípios com processo (total)' = MAX ( 'Visão geral'[Municípios com processo] )
+		formatString: #,##0
+		displayFolder: 1 Totais
+		lineageTag: 30850f30-15eb-42ae-b108-0ebf4df31468
+
+	/// Número fechado do capítulo, com os protegidos. Não responde a filtro.
+	measure 'Concessões de lavra (publicado)' =
+			CALCULATE (
+			    MAX ( 'Números publicados'[Publicado] ),
+			    REMOVEFILTERS ( 'Números publicados' ),
+			    'Números publicados'[O que é] = "Fase: Concessão de Lavra"
+			)
+		formatString: #,##0
+		displayFolder: 2 Números publicados
+		lineageTag: 9b057e0b-e4db-4981-bc75-d4bf410dcdb3
+
+	/// Número fechado do capítulo, com os protegidos. Não responde a filtro.
+	measure 'Requerimentos de lavra e aptos para disponibilidade (publicado)' =
+			CALCULATE (
+			    MAX ( 'Números publicados'[Publicado] ),
+			    REMOVEFILTERS ( 'Números publicados' ),
+			    'Números publicados'[O que é] = "Fase: Requerimento de Lavra e Apto para Disponibilidade"
+			)
+		formatString: #,##0
+		displayFolder: 2 Números publicados
+		lineageTag: 41160889-018c-420f-90a5-33631e205a4b
+
+	/// Número fechado do capítulo, com os protegidos. Não responde a filtro.
+	measure 'Processos de empresas (publicado)' =
+			CALCULATE (
+			    MAX ( 'Números publicados'[Publicado] ),
+			    REMOVEFILTERS ( 'Números publicados' ),
+			    'Números publicados'[O que é] = "Processos de pessoa jurídica"
+			)
+		formatString: #,##0
+		displayFolder: 2 Números publicados
+		lineageTag: 5103ea4b-9e6b-4311-927f-cfa81f25cce9
+
+	/// Número fechado do capítulo, com os protegidos. Não responde a filtro.
+	measure 'Processos de pessoas físicas (publicado)' =
+			CALCULATE (
+			    MAX ( 'Números publicados'[Publicado] ),
+			    REMOVEFILTERS ( 'Números publicados' ),
+			    'Números publicados'[O que é] = "Processos de pessoa física"
+			)
+		formatString: #,##0
+		displayFolder: 2 Números publicados
+		lineageTag: 4448614c-c4a7-41a7-980d-77fe24fd4865
+
+	/// Número fechado do capítulo, com os protegidos. Não responde a filtro.
+	measure 'Abertos de 2023 a 2026 (publicado) (%)' =
+			CALCULATE (
+			    MAX ( 'Números publicados'[Publicado] ),
+			    REMOVEFILTERS ( 'Números publicados' ),
+			    'Números publicados'[O que é] = "% abertos de 2023 a 2026"
+			) / 100
+		formatString: 0%
+		displayFolder: 2 Números publicados
+		lineageTag: 8380ba8c-41d3-444f-a688-c27f787d53ee
+
+	/// Número fechado do capítulo, com os protegidos. Não responde a filtro. Base: 3.832 processos de empresas.
+	measure 'Controle estrangeiro, pelo registro (publicado) (%)' =
+			CALCULATE (
+			    MAX ( 'Números publicados'[Publicado] ),
+			    REMOVEFILTERS ( 'Números publicados' ),
+			    'Números publicados'[O que é] = "% com controladora estrangeira, pelo registro"
+			) / 100
+		formatString: 0.0%
+		displayFolder: 2 Números publicados
+		lineageTag: a8b3119b-ef83-49b8-89fd-552da1ba7044
+
+	/// Número fechado do capítulo, com os protegidos. Não responde a filtro. Base: 3.832 processos de empresas.
+	measure 'Controle estrangeiro, pela sede (publicado) (%)' =
+			CALCULATE (
+			    MAX ( 'Números publicados'[Publicado] ),
+			    REMOVEFILTERS ( 'Números publicados' ),
+			    'Números publicados'[O que é] = "% com controladora estrangeira, pela sede"
+			) / 100
+		formatString: 0.0%
+		displayFolder: 2 Números publicados
+		lineageTag: a1dc8ee4-b1b9-49b3-8576-095628aad301
+
+	/// Número fechado do capítulo, com os protegidos. Não responde a filtro. Base: 3.832 processos de empresas.
+	measure 'Controladora desconhecida (publicado) (%)' =
+			CALCULATE (
+			    MAX ( 'Números publicados'[Publicado] ),
+			    REMOVEFILTERS ( 'Números publicados' ),
+			    'Números publicados'[O que é] = "% com controladora desconhecida"
+			) / 100
+		formatString: 0.0%
+		displayFolder: 2 Números publicados
+		lineageTag: 20ad4c61-3117-42a9-890a-632c92a6b349
+
+	/// Número fechado do capítulo, com os protegidos. Não responde a filtro.
+	measure 'Coincidem, sem contar APA (publicado)' =
+			CALCULATE (
+			    MAX ( 'Números publicados'[Publicado] ),
+			    REMOVEFILTERS ( 'Números publicados' ),
+			    'Números publicados'[O que é] = "Coincidem, sem contar APA"
+			)
+		formatString: #,##0
+		displayFolder: 2 Números publicados
+		lineageTag: 0b9e7a78-6719-4d7f-a468-4f422ea64bdd
+
+	/// Número fechado do capítulo, com os protegidos. Não responde a filtro.
+	measure 'Coincidem só com APA (publicado)' =
+			CALCULATE (
+			    MAX ( 'Números publicados'[Publicado] ),
+			    REMOVEFILTERS ( 'Números publicados' ),
+			    'Números publicados'[O que é] = "Coincidem só com APA"
+			)
+		formatString: #,##0
+		displayFolder: 2 Números publicados
+		lineageTag: e5ace71e-d193-4598-8854-c9ad8a17265f
+
+	/// Número fechado do capítulo, com os protegidos. Não responde a filtro.
+	measure 'Coincidem com TI, proteção integral ou quilombo (publicado)' =
+			CALCULATE (
+			    MAX ( 'Números publicados'[Publicado] ),
+			    REMOVEFILTERS ( 'Números publicados' ),
+			    'Números publicados'[O que é] = "Coincidem com TI, proteção integral ou quilombo"
+			)
+		formatString: #,##0
+		displayFolder: 2 Números publicados
+		lineageTag: cf352e04-bf3b-4d8d-8246-8d408751e67f
+
+	/// Raízes de CNPJ distintas nos processos detalhados. CNPJ não é grupo econômico.
+	measure 'Empresas detalhadas' = DISTINCTCOUNT ( 'Processos'[Raiz do CNPJ ou código] )
+		formatString: #,##0
+		displayFolder: 3 Controle
+		lineageTag: dd571302-8146-4e18-a547-65e53594f2ad
+
+	/// Processos detalhados com controladora estrangeira, pelo registro. Todos os processos com controladora conhecida estão nos detalhados.
+	measure 'Controle estrangeiro, pelo registro' =
+			CALCULATE (
+			    [Processos detalhados],
+			    KEEPFILTERS ( 'Titular'[Controle, pelo registro] = "estrangeira" )
+			)
+		formatString: #,##0
+		displayFolder: 3 Controle
+		lineageTag: 3700f812-319b-4724-89f3-aa4d1cb4f6cb
+
+	/// Processos detalhados com controladora estrangeira, pela sede. Todos os processos com controladora conhecida estão nos detalhados.
+	measure 'Controle estrangeiro, pela sede' =
+			CALCULATE (
+			    [Processos detalhados],
+			    KEEPFILTERS ( 'Titular'[Controle, pela sede] = "estrangeira" )
+			)
+		formatString: #,##0
+		displayFolder: 3 Controle
+		lineageTag: 5663974a-e093-4156-905a-cd45c8ee3e82
+
+	/// Parte estrangeira entre os processos detalhados do filtro. Sem filtro dá 28,2%; o número publicado (27,7%) tem como base os 3.832 processos de empresas.
+	measure 'Controle estrangeiro, pelo registro (% dos detalhados)' = DIVIDE ( [Controle estrangeiro, pelo registro], [Processos detalhados] )
+		formatString: 0.0%
+		displayFolder: 3 Controle
+		lineageTag: 8674cf18-1893-432c-a803-67739a859b3f
+
+	/// Processos detalhados sem controladora confirmada em fonte primária.
+	measure 'Controladora desconhecida' =
+			CALCULATE (
+			    [Processos detalhados],
+			    KEEPFILTERS ( 'Titular'[Controle, pelo registro] = "controladora desconhecida" )
+			)
+		formatString: #,##0
+		displayFolder: 3 Controle
+		lineageTag: 55722ac2-69ce-447f-a3d8-9dfbcbb64c8c
+
+	/// Processos das dez raízes de CNPJ com mais processos, sobre o total. Muda com fase, faixa do ano e coincidência; não usar com filtro por município, titular ou substância.
+	measure 'Dez maiores titulares (% do total)' =
+			VAR _empresas =
+			    ADDCOLUMNS ( VALUES ( 'Titular'[Raiz do CNPJ ou código] ), "@Processos", [Processos detalhados] )
+			VAR _dez =
+			    TOPN ( 10, _empresas, [@Processos], DESC, 'Titular'[Raiz do CNPJ ou código], ASC )
+			RETURN
+			    IF ( [Filtro só dos detalhados ativo] = 0, DIVIDE ( SUMX ( _dez, [@Processos] ), [Processos (total)] ) )
+		formatString: 0.0%
+		displayFolder: 3 Controle
+		lineageTag: 37bdc402-cae1-41e4-86f7-a28e7337e3c6
+
+	/// Detalhados + protegidos cuja área sobrepõe terra indígena, unidade de conservação ou quilombo. Não prova ilegalidade nem dano.
+	measure 'Coincidem com algum território (total)' =
+			CALCULATE (
+			    [Processos (total)],
+			    KEEPFILTERS ( 'Coincidência'[Coincide com algum território] = "sim" )
+			)
+		formatString: #,##0
+		displayFolder: 4 Territórios
+		lineageTag: b351071c-3adc-47d5-a690-f0682da40233
+
+	/// Sobre todos os processos da fase escolhida. Em branco com filtro de faixa do ano, porque 39 processos que coincidem foram publicados sem a faixa.
+	measure 'Coincidem com algum território (% do total)' =
+			IF (
+			    NOT ISFILTERED ( 'Faixa do ano' ),
+			    DIVIDE (
+			        [Coincidem com algum território (total)],
+			        CALCULATE ( [Processos (total)], REMOVEFILTERS ( 'Coincidência' ) )
+			    )
+			)
+		formatString: 0.0%
+		displayFolder: 4 Territórios
+		lineageTag: 589ccd62-a2b6-46da-9455-081774ee43d3
+
+	/// Só processos detalhados. Responde a todos os filtros.
+	measure 'Coincidem (detalhados)' =
+			CALCULATE (
+			    [Processos detalhados],
+			    KEEPFILTERS ( 'Coincidência'[Coincide com algum território] = "sim" )
+			)
+		formatString: #,##0
+		displayFolder: 4 Territórios
+		lineageTag: 2a7659c7-97fc-4d07-95d6-9a42e0e03228
+
+	/// Percentual dos pedidos no desfecho. Pede uma etapa e um prazo; sem os dois, fica em branco.
+	measure 'Desfecho (%)' =
+			IF (
+			    HASONEVALUE ( 'Desfechos'[Etapa] ) && HASONEVALUE ( 'Desfechos'[Anos depois] ),
+			    SUM ( 'Desfechos'[Percentual] ) / 100
+			)
+		formatString: 0.0%
+		displayFolder: 5 Tempo parado
+		lineageTag: bb0c9806-3bb4-496f-b4d2-994f350743a7
+
+	/// Quantos entraram na etapa. Mostrar junto do percentual.
+	measure 'Pedidos na etapa' = IF ( HASONEVALUE ( 'Desfechos'[Etapa] ), MAX ( 'Desfechos'[Entraram na etapa] ) )
+		formatString: #,##0
+		displayFolder: 5 Tempo parado
+		lineageTag: 15074668-6047-40a0-9dba-4859a576becf
+
+	/// Quantos ainda estavam em observação no prazo. Abaixo de 10, o percentual tem pouca base.
+	measure 'Pedidos ainda acompanhados' =
+			IF (
+			    HASONEVALUE ( 'Desfechos'[Etapa] ) && HASONEVALUE ( 'Desfechos'[Anos depois] ),
+			    MAX ( 'Desfechos'[Ainda acompanhados] )
+			)
+		formatString: #,##0
+		displayFolder: 5 Tempo parado
+		lineageTag: 4e64b623-c364-4261-b71d-cd211afc3884
+
+	/// Uma situação por vez: as linhas se contêm umas às outras. Sem situação escolhida, fica em branco.
+	measure 'Processos por situação do alvará' = IF ( HASONEVALUE ( 'Alvará vencido'[Situação] ), SUM ( 'Alvará vencido'[Processos] ) )
+		formatString: #,##0
+		displayFolder: 5 Tempo parado
+		lineageTag: f8d96f78-a5a6-4130-a7c4-651f2b2b358a
+
+	/// Alvarás vencidos sem relatório, saída nem prorrogação pendente. Vencido não prova abandono.
+	measure 'Alvarás vencidos sem andamento' = SUM ( 'Tempo de vencido'[Processos] )
+		formatString: #,##0
+		displayFolder: 5 Tempo parado
+		lineageTag: 5514f195-a4a3-44e3-a78f-3a0e2b1ba1f3
+
+	/// Total de 4.376 processos com polígono. Não responde aos filtros das outras tabelas.
+	measure 'Processos por bioma' = SUM ( 'Bioma'[Processos] )
+		formatString: #,##0
+		displayFolder: 6 Biomas
+		lineageTag: a033b04b-dbac-4045-bc00-0e6fa5221fef
+
+	/// Peso líquido do produto, de janeiro a novembro. Pede um produto; sem ele, fica em branco para não somar produtos diferentes.
+	measure 'Toneladas exportadas, por país' =
+			IF (
+			    HASONEVALUE ( 'Produto exportado'[NCM] ),
+			    SUM ( 'Exportação por país'[Peso líquido (kg)] ) / 1000
+			)
+		formatString: #,##0.0
+		displayFolder: 7 Exportação
+		lineageTag: 75d00b24-acc2-4af2-b15d-c3f6fd43949f
+
+	/// Valor FOB, de janeiro a novembro. Pede um produto; sem ele, fica em branco para não somar produtos diferentes.
+	measure 'Valor exportado (US$ milhões), por país' =
+			IF (
+			    HASONEVALUE ( 'Produto exportado'[NCM] ),
+			    SUM ( 'Exportação por país'[Valor FOB (US$)] ) / 1000000
+			)
+		formatString: #,##0.0
+		displayFolder: 7 Exportação
+		lineageTag: 0d4c4264-4697-4b3f-b959-79e9195111a1
+
+	/// Peso líquido do produto, de janeiro a novembro. Pede um produto; sem ele, fica em branco para não somar produtos diferentes.
+	measure 'Toneladas exportadas, por UF' =
+			IF (
+			    HASONEVALUE ( 'Produto exportado'[NCM] ),
+			    SUM ( 'Exportação por UF'[Peso líquido (kg)] ) / 1000
+			)
+		formatString: #,##0.0
+		displayFolder: 7 Exportação
+		lineageTag: 91aff2a3-4222-4f4a-871b-ec0153456f61
+
+	/// Valor FOB, de janeiro a novembro. Pede um produto; sem ele, fica em branco para não somar produtos diferentes.
+	measure 'Valor exportado (US$ milhões), por UF' =
+			IF (
+			    HASONEVALUE ( 'Produto exportado'[NCM] ),
+			    SUM ( 'Exportação por UF'[Valor FOB (US$)] ) / 1000000
+			)
+		formatString: #,##0.0
+		displayFolder: 7 Exportação
+		lineageTag: adc6397f-1a53-443a-b9df-63894840a942
+
+	/// 1 quando há filtro por município, UF, titular, controladora, substância ou outro campo que só os processos detalhados têm.
+	measure 'Filtro só dos detalhados ativo' =
+			IF (
+			    ISFILTERED ( 'Localização' ) || ISFILTERED ( 'Substância' )
+			        || ISFILTERED ( 'Titular' ) || ISFILTERED ( 'Processos' ),
+			    1,
+			    0
+			)
+		formatString: 0
+		displayFolder: 8 Avisos
+		lineageTag: b4cbb4cb-3141-4e33-bc1f-bb28f47b9539
+
+	/// Texto fixo. Deixar visível em toda página com filtro por município, titular ou substância.
+	measure 'Aviso de cobertura' =
+			VAR _detalhados = CALCULATE ( COUNTROWS ( 'Processos' ), REMOVEFILTERS () )
+			VAR _protegidos = CALCULATE ( [Processos protegidos], REMOVEFILTERS () )
+			RETURN
+			    "Os filtros por município, titular ou substância valem só para os "
+			        & FORMAT ( _detalhados, "#,##0", "pt-BR" ) & " processos detalhados. Outros "
+			        & FORMAT ( _protegidos, "#,##0", "pt-BR" )
+			        & " (pessoas físicas, empresários individuais e empresas com nome de pessoa) aparecem só somados, para proteger dados pessoais."
+		displayFolder: 8 Avisos
+		lineageTag: 689a419b-5afa-45a4-9133-0ce28714d132
+
+	/// Texto que muda com a seleção. Pôr perto dos cartões de total.
+	measure 'Aviso de filtro' =
+			VAR _total = FORMAT ( [Processos (total)], "#,##0", "pt-BR" )
+			VAR _detalhados = FORMAT ( COALESCE ( [Processos detalhados], 0 ), "#,##0", "pt-BR" )
+			VAR _semFaixa =
+			    IF (
+			        ISFILTERED ( 'Faixa do ano' ),
+			        " Com filtro de ano, 39 processos protegidos que coincidem com território ficam em ""sem faixa publicada""."
+			    )
+			RETURN
+			    IF (
+			        [Filtro só dos detalhados ativo] = 1,
+			        "Filtro ativo: " & _detalhados & " processos detalhados atendem à seleção. O total de " & _total & " não muda com este filtro.",
+			        "Sem filtro por município, titular ou substância: os totais somam detalhados e protegidos (" & _total & ")."
+			    ) & _semFaixa
+		displayFolder: 8 Avisos
+		lineageTag: 1a339bcc-f283-4c20-8aa0-bd6514211b6c
+
+	/// Reservas em óxidos de terras raras, na fonte da linha. Pede um país; sem ele, fica em branco para não somar países com o total nem USGS com ANM.
+	measure 'Reservas (t)' =
+			IF (
+			    HASONEVALUE ( 'Países'[País] ),
+			    SUM ( 'Países'[Reservas informadas (t)] )
+			)
+		formatString: #,##0
+		displayFolder: 9 Extensão\Mundo
+		lineageTag: 6be2e6d1-6fa2-4845-a103-57a196a42322
+
+	/// Produção de 2024 no USGS, em óxidos. Pede um país. A linha da ANM não tem esse ano.
+	measure 'Produção em 2024 (t)' =
+			IF (
+			    HASONEVALUE ( 'Países'[País] ),
+			    SUM ( 'Países'[Produção 2024 (t)] )
+			)
+		formatString: #,##0
+		displayFolder: 9 Extensão\Mundo
+		lineageTag: 7a12a2d2-7cec-4537-a398-0d94572241cc
+
+	/// Produção de 2025, em óxidos: estimativa no USGS e valor do Sumário Mineral na linha da ANM. Pede um país.
+	measure 'Produção em 2025 (t)' =
+			IF (
+			    HASONEVALUE ( 'Países'[País] ),
+			    SUM ( 'Países'[Produção 2025 (t)] )
+			)
+		formatString: #,##0
+		displayFolder: 9 Extensão\Mundo
+		lineageTag: 233188b0-f321-4b87-8b41-3750de0c0cee
+
+	/// Peso líquido do produto, de janeiro a novembro. Pede um produto e um fluxo; sem os dois, fica em branco.
+	measure 'Peso comercializado (t)' =
+			IF (
+			    HASONEVALUE ( 'Produto exportado'[NCM] ) && HASONEVALUE ( 'Comércio por produto'[Fluxo] ),
+			    SUM ( 'Comércio por produto'[Toneladas] )
+			)
+		formatString: #,##0.0
+		displayFolder: 9 Extensão\Mercado
+		lineageTag: 74588f75-55f4-411f-bf2c-4568c35e7f69
+
+	/// Valor FOB, de janeiro a novembro. Pede um produto e um fluxo; sem os dois, fica em branco.
+	measure 'Valor comercializado (US$ milhões)' =
+			IF (
+			    HASONEVALUE ( 'Produto exportado'[NCM] ) && HASONEVALUE ( 'Comércio por produto'[Fluxo] ),
+			    SUM ( 'Comércio por produto'[Valor FOB (US$)] ) / 1000000
+			)
+		formatString: #,##0.00
+		displayFolder: 9 Extensão\Mercado
+		lineageTag: 11fbcb4e-7419-44b7-b090-15a0453f6a69
+
+	/// Valor FOB dividido pelo peso. Pede um produto, um fluxo e um ano. Em branco abaixo de 1 t. Não é preço: o código reúne produtos com teores diferentes.
+	measure 'Valor médio (US$ por tonelada)' =
+			IF (
+			    COUNTROWS ( 'Comércio por produto' ) = 1,
+			    MAX ( 'Comércio por produto'[US$ por tonelada] )
+			)
+		formatString: #,##0
+		displayFolder: 9 Extensão\Mercado
+		lineageTag: 16ed2432-700c-4b72-9bf2-3a0eae98bdca
+
+	/// Último ano da seleção contra o ano anterior, sempre de janeiro a novembro. Pede um produto e um fluxo; sem os dois, fica em branco.
+	measure 'Variação do peso em um ano (%)' =
+			VAR _ano = MAX ( 'Ano da exportação'[Ano] )
+			VAR _atual =
+			    CALCULATE ( [Peso comercializado (t)], 'Ano da exportação'[Ano] = _ano )
+			VAR _anterior =
+			    CALCULATE ( [Peso comercializado (t)], 'Ano da exportação'[Ano] = _ano - 1 )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _atual ),
+			        DIVIDE ( _atual - _anterior, _anterior )
+			    )
+		formatString: +0%;-0%;0%
+		displayFolder: 9 Extensão\Mercado
+		lineageTag: 406a789e-7a8d-405f-bb33-b64ee5cba51b
+
+	/// Último ano da seleção contra o ano anterior, sempre de janeiro a novembro. Pede um produto e um fluxo; sem os dois, fica em branco.
+	measure 'Variação do valor em um ano (%)' =
+			VAR _ano = MAX ( 'Ano da exportação'[Ano] )
+			VAR _atual =
+			    CALCULATE ( [Valor comercializado (US$ milhões)], 'Ano da exportação'[Ano] = _ano )
+			VAR _anterior =
+			    CALCULATE ( [Valor comercializado (US$ milhões)], 'Ano da exportação'[Ano] = _ano - 1 )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _atual ),
+			        DIVIDE ( _atual - _anterior, _anterior )
+			    )
+		formatString: +0%;-0%;0%
+		displayFolder: 9 Extensão\Mercado
+		lineageTag: 0a79d0b9-98e9-440c-980f-3a731f60d1bd
+
+	/// Parte do principal destino (exportação) ou da principal origem (importação) no peso. Pede um produto, um fluxo e um ano. Usar com o campo País principal.
+	measure 'Parte do país principal no peso (%)' =
+			IF (
+			    COUNTROWS ( 'Comércio por produto' ) = 1,
+			    MAX ( 'Comércio por produto'[Peso do país principal (%)] ) / 100
+			)
+		formatString: 0.0%
+		displayFolder: 9 Extensão\Mercado
+		lineageTag: 3175f095-fc26-41ba-87f4-79f8c77752c2
+
+	/// Importação do código 8505.11.00, de janeiro a novembro. Reúne ímãs permanentes de qualquer metal: não mede ímã de terras raras.
+	measure 'Ímãs importados, inclui ímãs sem terras raras (t)' =
+			CALCULATE (
+			    SUM ( 'Comércio por produto'[Toneladas] ),
+			    KEEPFILTERS ( 'Comércio por produto'[Fluxo] = "importação" ),
+			    KEEPFILTERS ( 'Produto exportado'[NCM] = "85051100" )
+			)
+		formatString: #,##0.0
+		displayFolder: 9 Extensão\Mercado
+		lineageTag: 9515a010-d2fc-4192-8b11-58cee0a635ac
+
+	/// Valor da importação do código 8505.11.00, de janeiro a novembro. Reúne ímãs permanentes de qualquer metal.
+	measure 'Ímãs importados, inclui ímãs sem terras raras (US$ milhões)' =
+			CALCULATE (
+			    SUM ( 'Comércio por produto'[Valor FOB (US$)] ) / 1000000,
+			    KEEPFILTERS ( 'Comércio por produto'[Fluxo] = "importação" ),
+			    KEEPFILTERS ( 'Produto exportado'[NCM] = "85051100" )
+			)
+		formatString: #,##0.00
+		displayFolder: 9 Extensão\Mercado
+		lineageTag: 90f31349-406b-47c7-9f0f-d0da0ff11862
+
+	/// Cada processo conta uma vez, na UF com a maior parte da área. É a medida do painel. A soma de todas as linhas é 4.382, com os protegidos.
+	measure 'Processos atribuídos à UF' = SUM ( 'Processos por UF'[Processos atribuídos] )
+		formatString: #,##0
+		displayFolder: 9 Extensão\Onde
+		lineageTag: c6f5faff-361b-4639-a782-9ce51f21c813
+
+	/// Parte dos 4.382 processos. É um piso: os protegidos contam no total, mas não têm lugar publicado.
+	measure 'Processos atribuídos à UF (% do total)' =
+			DIVIDE (
+			    [Processos atribuídos à UF],
+			    CALCULATE (
+			        [Processos atribuídos à UF],
+			        REMOVEFILTERS ( 'Processos por UF' )
+			    )
+			)
+		formatString: 0.0%
+		displayFolder: 9 Extensão\Onde
+		lineageTag: 1885e5cd-468e-4da6-9e53-cb8510749785
+
+	/// Conta o processo em toda UF onde ele está. Pede um lugar só, porque a soma repetiria processos. O painel usa a medida dos atribuídos.
+	measure 'Processos que tocam a UF, com repetição' =
+			IF (
+			    HASONEVALUE ( 'Processos por UF'[Estado] ),
+			    SUM ( 'Processos por UF'[Processos que tocam] )
+			)
+		formatString: #,##0
+		displayFolder: 9 Extensão\Onde
+		lineageTag: 3fd0a622-dc18-4077-9525-193a871d4da9
+
+	/// Área dos processos atribuídos à UF. Áreas pedidas podem se sobrepor.
+	measure 'Área requerida na UF (ha)' = SUM ( 'Processos por UF'[Área requerida (ha)] )
+		formatString: #,##0
+		displayFolder: 9 Extensão\Onde
+		lineageTag: 01c195b2-61c4-46c4-ae47-c12c3d0eeacb
+
+	/// Cada processo conta uma vez, no município com a maior parte da área. É a medida do painel. A soma de todas as linhas é 4.382, com os protegidos.
+	measure 'Processos atribuídos ao município' = SUM ( 'Processos por município'[Processos atribuídos] )
+		formatString: #,##0
+		displayFolder: 9 Extensão\Onde
+		lineageTag: c754bcfa-96ee-4ca6-bc1d-2b5e037f5387
+
+	/// Parte dos 4.382 processos. É um piso: os protegidos contam no total, mas não têm lugar publicado.
+	measure 'Processos atribuídos ao município (% do total)' =
+			DIVIDE (
+			    [Processos atribuídos ao município],
+			    CALCULATE (
+			        [Processos atribuídos ao município],
+			        REMOVEFILTERS ( 'Processos por município' )
+			    )
+			)
+		formatString: 0.0%
+		displayFolder: 9 Extensão\Onde
+		lineageTag: 7e3d0977-9616-4f2e-a2a4-e569564e41ed
+
+	/// Conta o processo em todo município onde ele está. Pede um lugar só, porque a soma repetiria processos. O painel usa a medida dos atribuídos.
+	measure 'Processos que tocam o município, com repetição' =
+			IF (
+			    HASONEVALUE ( 'Processos por município'[Município] ),
+			    SUM ( 'Processos por município'[Processos que tocam] )
+			)
+		formatString: #,##0
+		displayFolder: 9 Extensão\Onde
+		lineageTag: 02ef5b1d-4630-4585-801d-60fbc06569d4
+
+	/// Área dos processos atribuídos ao município. Áreas pedidas podem se sobrepor.
+	measure 'Área requerida no município (ha)' = SUM ( 'Processos por município'[Área requerida (ha)] )
+		formatString: #,##0
+		displayFolder: 9 Extensão\Onde
+		lineageTag: fa349830-d490-4d89-89bf-888a52689f8a
+
+	/// Uma das seis barras, com os protegidos: qualquer território (382) e cinco tipos. Pede uma barra; sem ela, fica em branco, porque um processo pode tocar dois tipos e as barras não se somam. Não responde aos filtros do painel.
+	measure 'Coincidem, por tipo de território (publicado)' =
+			IF (
+			    HASONEVALUE ( 'Totais de território e cobertura'[Item] ),
+			    CALCULATE (
+			        SUM ( 'Totais de território e cobertura'[Valor] ),
+			        KEEPFILTERS ( 'Totais de território e cobertura'[Grupo] = "Coincidem, por tipo de território" )
+			    )
+			)
+		formatString: #,##0
+		displayFolder: 9 Extensão\Totais dos capítulos
+		lineageTag: 0e6f4678-827d-4e8d-9f12-5383091d13c0
+
+	/// Número fechado do capítulo 5. Não responde a filtro. Conta cada processo uma vez. Com os protegidos.
+	measure 'Coincidem com qualquer território (publicado)' =
+			CALCULATE (
+			    MAX ( 'Totais de território e cobertura'[Valor] ),
+			    REMOVEFILTERS ( 'Totais de território e cobertura' ),
+			    'Totais de território e cobertura'[Nº] = 1
+			)
+		formatString: #,##0
+		displayFolder: 9 Extensão\Totais dos capítulos
+		lineageTag: da22740a-efd8-4dbd-b764-73b54033c1f5
+
+	/// Número fechado do capítulo 5. Não responde a filtro. 210 tocam só APA e 24 tocam também outro tipo.
+	measure 'Coincidem com APA (publicado)' =
+			CALCULATE (
+			    MAX ( 'Totais de território e cobertura'[Valor] ),
+			    REMOVEFILTERS ( 'Totais de território e cobertura' ),
+			    'Totais de território e cobertura'[Nº] = 2
+			)
+		formatString: #,##0
+		displayFolder: 9 Extensão\Totais dos capítulos
+		lineageTag: eb7fb9b8-bf73-4f27-97bf-3a950dccacff
+
+	/// Número fechado do capítulo 5. Não responde a filtro. Unidades de conservação de uso sustentável, fora APA e RPPN, que têm medida própria.
+	measure 'Coincidem com uso sustentável, sem APA e RPPN (publicado)' =
+			CALCULATE (
+			    MAX ( 'Totais de território e cobertura'[Valor] ),
+			    REMOVEFILTERS ( 'Totais de território e cobertura' ),
+			    'Totais de território e cobertura'[Nº] = 3
+			)
+		formatString: #,##0
+		displayFolder: 9 Extensão\Totais dos capítulos
+		lineageTag: 813d1ee8-56bd-4623-98a4-d690c2288e5c
+
+	/// Número fechado do capítulo 5. Não responde a filtro. A base de quilombos está incompleta: é um mínimo.
+	measure 'Coincidem com quilombo (publicado)' =
+			CALCULATE (
+			    MAX ( 'Totais de território e cobertura'[Valor] ),
+			    REMOVEFILTERS ( 'Totais de território e cobertura' ),
+			    'Totais de território e cobertura'[Nº] = 4
+			)
+		formatString: #,##0
+		displayFolder: 9 Extensão\Totais dos capítulos
+		lineageTag: 09fcd75a-276a-4ed5-afb0-b409876b4806
+
+	/// Número fechado do capítulo 5. Não responde a filtro. Conta uma vez o processo que toca os dois.
+	measure 'Coincidem com terra indígena ou proteção integral (publicado)' =
+			CALCULATE (
+			    MAX ( 'Totais de território e cobertura'[Valor] ),
+			    REMOVEFILTERS ( 'Totais de território e cobertura' ),
+			    'Totais de território e cobertura'[Nº] = 5
+			)
+		formatString: #,##0
+		displayFolder: 9 Extensão\Totais dos capítulos
+		lineageTag: 89e3a015-392f-48ea-be2f-09258f3297b1
+
+	/// Número fechado do capítulo 5. Não responde a filtro. Reserva particular do patrimônio natural.
+	measure 'Coincidem com RPPN (publicado)' =
+			CALCULATE (
+			    MAX ( 'Totais de território e cobertura'[Valor] ),
+			    REMOVEFILTERS ( 'Totais de território e cobertura' ),
+			    'Totais de território e cobertura'[Nº] = 6
+			)
+		formatString: #,##0
+		displayFolder: 9 Extensão\Totais dos capítulos
+		lineageTag: d9556334-5a8a-4871-8ce2-32b6cebe8c33
+
+	/// Número fechado do capítulo 5. Não responde a filtro. Faz parte dos 234 que tocam APA.
+	measure 'Tocam APA e outro tipo de território (publicado)' =
+			CALCULATE (
+			    MAX ( 'Totais de território e cobertura'[Valor] ),
+			    REMOVEFILTERS ( 'Totais de território e cobertura' ),
+			    'Totais de território e cobertura'[Nº] = 7
+			)
+		formatString: #,##0
+		displayFolder: 9 Extensão\Totais dos capítulos
+		lineageTag: 1f5acac7-23d7-4512-acee-b59723d578bc
+
+	/// Número fechado do capítulo 5. Não responde a filtro. Inclui os 382 que coincidem; 667 só ficam perto.
+	measure 'Coincidem ou ficam a até 5 km (publicado)' =
+			CALCULATE (
+			    MAX ( 'Totais de território e cobertura'[Valor] ),
+			    REMOVEFILTERS ( 'Totais de território e cobertura' ),
+			    'Totais de território e cobertura'[Nº] = 8
+			)
+		formatString: #,##0
+		displayFolder: 9 Extensão\Totais dos capítulos
+		lineageTag: ce3ef6a8-02e3-4982-8a00-6e38abd6b97e
+
+	/// Parte dos 4.382 processos. Inclui os que coincidem. Não responde a filtro.
+	measure 'Coincidem ou ficam a até 5 km (publicado) (%)' =
+			DIVIDE (
+			    [Coincidem ou ficam a até 5 km (publicado)],
+			    CALCULATE (
+			        MAX ( 'Totais de território e cobertura'[Base do percentual] ),
+			        REMOVEFILTERS ( 'Totais de território e cobertura' ),
+			        'Totais de território e cobertura'[Nº] = 8
+			    )
+			)
+		formatString: 0.0%
+		displayFolder: 9 Extensão\Totais dos capítulos
+		lineageTag: 79d25054-69e0-40f6-ae0d-7439d61b2615
+
+	/// Número fechado do capítulo 5. Não responde a filtro. Nenhuma delas coincide com território protegido.
+	measure 'Concessões com polígono (publicado)' =
+			CALCULATE (
+			    MAX ( 'Totais de território e cobertura'[Valor] ),
+			    REMOVEFILTERS ( 'Totais de território e cobertura' ),
+			    'Totais de território e cobertura'[Nº] = 9
+			)
+		formatString: #,##0
+		displayFolder: 9 Extensão\Totais dos capítulos
+		lineageTag: 16193f17-4945-4ea8-b544-692f6bede42b
+
+	/// Número fechado do capítulo 5. Não responde a filtro. Sobre estas não se sabe se coincidem.
+	measure 'Concessões sem polígono (publicado)' =
+			CALCULATE (
+			    MAX ( 'Totais de território e cobertura'[Valor] ),
+			    REMOVEFILTERS ( 'Totais de território e cobertura' ),
+			    'Totais de território e cobertura'[Nº] = 10
+			)
+		formatString: #,##0
+		displayFolder: 9 Extensão\Totais dos capítulos
+		lineageTag: 487bbe7c-4cc1-4d50-8a27-42b46d64fda2
+
+	/// Número fechado do capítulo 3. Não responde a filtro. Pela regra do projeto são 69. Vencido não prova abandono.
+	measure 'Alvarás vencidos, no cenário mais amplo (publicado)' =
+			CALCULATE (
+			    MAX ( 'Totais de território e cobertura'[Valor] ),
+			    REMOVEFILTERS ( 'Totais de território e cobertura' ),
+			    'Totais de território e cobertura'[Nº] = 11
+			)
+		formatString: #,##0
+		displayFolder: 9 Extensão\Totais dos capítulos
+		lineageTag: 06be7292-4fa9-4770-ba60-184a3355458d
+
+	/// Parte dos 3.517 processos em autorização de pesquisa. Não responde a filtro.
+	measure 'Alvarás vencidos, no cenário mais amplo (publicado) (%)' =
+			DIVIDE (
+			    [Alvarás vencidos, no cenário mais amplo (publicado)],
+			    CALCULATE (
+			        MAX ( 'Totais de território e cobertura'[Base do percentual] ),
+			        REMOVEFILTERS ( 'Totais de território e cobertura' ),
+			        'Totais de território e cobertura'[Nº] = 11
+			    )
+			)
+		formatString: 0.0%
+		displayFolder: 9 Extensão\Totais dos capítulos
+		lineageTag: c817b055-2590-49be-8e47-6c783a32badd
+
+	/// Número fechado do capítulo 4. Não responde a filtro. São raízes de CNPJ, e CNPJ não é grupo econômico.
+	measure 'Empresas com controladora pesquisada (publicado)' =
+			CALCULATE (
+			    MAX ( 'Totais de território e cobertura'[Valor] ),
+			    REMOVEFILTERS ( 'Totais de território e cobertura' ),
+			    'Totais de território e cobertura'[Nº] = 12
+			)
+		formatString: #,##0
+		displayFolder: 9 Extensão\Totais dos capítulos
+		lineageTag: 996f443f-5ea0-4575-b341-8af78e4f1538
+
+	/// Uma das quatro situações dos 664 alvarás vencidos. Cada processo está em uma só. Pede uma situação; sem ela, fica em branco. Não responde aos filtros do painel.
+	measure 'Alvarás vencidos, por situação (publicado)' =
+			IF (
+			    HASONEVALUE ( 'Totais de território e cobertura'[Item] ),
+			    CALCULATE (
+			        SUM ( 'Totais de território e cobertura'[Valor] ),
+			        KEEPFILTERS ( 'Totais de território e cobertura'[Grupo] = "Alvará vencido, por situação" )
+			    )
+			)
+		formatString: #,##0
+		displayFolder: 9 Extensão\Totais dos capítulos
+		lineageTag: d247f4bf-187f-4326-8947-889f56bddd4b
+
+	/// Processos de empresas por país de registro da controladora, com os protegidos. Os oito grupos somam 3.832. Pede um país; sem ele, fica em branco. Não responde aos filtros do painel.
+	measure 'Processos por país da controladora (publicado)' =
+			IF (
+			    HASONEVALUE ( 'Totais de território e cobertura'[Item] ),
+			    CALCULATE (
+			        SUM ( 'Totais de território e cobertura'[Valor] ),
+			        KEEPFILTERS ( 'Totais de território e cobertura'[Grupo] = "Controladora, por país de registro" )
+			    )
+			)
+		formatString: #,##0
+		displayFolder: 9 Extensão\Totais dos capítulos
+		lineageTag: b2b91a99-07cd-4b62-b50e-11ef5c93cb0d
+
+	/// Processos por fase, com os protegidos, em seis barras que somam 4.382. Pede uma fase; sem ela, fica em branco. Não responde aos filtros do painel.
+	measure 'Processos por fase (publicado)' =
+			IF (
+			    HASONEVALUE ( 'Totais de território e cobertura'[Item] ),
+			    CALCULATE (
+			        SUM ( 'Totais de território e cobertura'[Valor] ),
+			        KEEPFILTERS ( 'Totais de território e cobertura'[Grupo] = "Processos por fase" )
+			    )
+			)
+		formatString: #,##0
+		displayFolder: 9 Extensão\Totais dos capítulos
+		lineageTag: 29f0552b-2cf1-4bfd-955f-f309bd77120f
+
+	column Vazia
+		dataType: string
+		isHidden
+		lineageTag: 51ddce21-c23b-44b2-bd2e-90de8a322c92
+		summarizeBy: none
+		sourceColumn: Vazia
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Tabela = #table(type table [Vazia = text], {})
+				in
+				    Tabela
+

@@ -1,0 +1,30 @@
+codigo_ibge,uf,nome,tipo_linha,processos,concessoes_lavra,requerimentos_lavra,processos_alocados,concessoes_alocadas,requerimentos_alocados,area_requerida_ha,observacao
+29,BA,Bahia,UF,1179,0,11,1171,0,11,1849206.93,
+31,MG,Minas Gerais,UF,762,16,9,746,16,9,960097.23,
+52,GO,Goiás,UF,667,7,4,654,7,4,1032443.69,
+26,PE,Pernambuco,UF,160,0,0,151,0,0,235759.37,
+32,ES,Espírito Santo,UF,125,2,14,125,2,14,63965.69,
+35,SP,São Paulo,UF,99,0,0,87,0,0,107613.93,
+41,PR,Paraná,UF,92,0,0,88,0,0,129741.96,
+22,PI,Piauí,UF,84,0,0,80,0,0,131116.08,
+43,RS,Rio Grande do Sul,UF,75,0,0,75,0,0,134189.08,
+17,TO,Tocantins,UF,72,0,0,55,0,0,210694.69,
+27,AL,Alagoas,UF,68,0,0,58,0,0,101578.83,
+23,CE,Ceará,UF,67,0,0,65,0,0,79707.29,
+24,RN,Rio Grande do Norte,UF,64,0,0,60,0,0,86533.74,
+25,PB,Paraíba,UF,58,1,0,54,1,0,63181.76,
+11,RO,Rondônia,UF,57,0,0,57,0,0,262919.26,
+16,AP,Amapá,UF,52,0,0,52,0,0,416969.84,
+33,RJ,Rio de Janeiro,UF,48,2,0,46,1,0,63493.96,
+51,MT,Mato Grosso,UF,39,0,0,39,0,0,270686.33,
+42,SC,Santa Catarina,UF,38,0,0,30,0,0,48030.9,
+14,RR,Roraima,UF,25,0,0,25,0,0,168724.47,
+13,AM,Amazonas,UF,23,0,0,22,0,0,144436.34,
+12,AC,Acre,UF,0,0,0,0,0,0,0.0,Nenhum processo publicado em detalhe
+53,DF,Distrito Federal,UF,0,0,0,0,0,0,0.0,Nenhum processo publicado em detalhe
+50,MS,Mato Grosso do Sul,UF,0,0,0,0,0,0,0.0,Nenhum processo publicado em detalhe
+21,MA,Maranhão,UF,,,,,,,,"Somado em 'outros estados (MA, PA, SE)'"
+15,PA,Pará,UF,,,,,,,,"Somado em 'outros estados (MA, PA, SE)'"
+28,SE,Sergipe,UF,,,,,,,,"Somado em 'outros estados (MA, PA, SE)'"
+,,"outros estados (MA, PA, SE)",grupo,28,0,0,27,0,0,101384.49,Cada processo contado uma vez
+,,"processos protegidos, sem lugar publicado",protegidos,615,,,615,,,1249386.48,"Pessoas físicas, empresários individuais e empresas com nome de pessoa: só o total, sem o lugar, para proteger dados pessoais"

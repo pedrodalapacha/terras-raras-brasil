@@ -1,0 +1,41 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Processos","Protegidos","Fase","Faixa do ano","Coincidência","Titular","Localização","Substância","Números publicados","Visão geral","Desfechos","Alvará vencido","Tempo de vencido","Bioma","Exportação por país","Exportação por UF","Produto exportado","Ano da exportação","Países","Comércio por produto","Processos por UF","Processos por município","Recursos por região","Totais de território e cobertura","Medidas","PastaDados","Planilha"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Processos
+ref table Protegidos
+ref table Fase
+ref table 'Faixa do ano'
+ref table Coincidência
+ref table Titular
+ref table Localização
+ref table Substância
+ref table 'Números publicados'
+ref table 'Visão geral'
+ref table Desfechos
+ref table 'Alvará vencido'
+ref table 'Tempo de vencido'
+ref table Bioma
+ref table 'Exportação por país'
+ref table 'Exportação por UF'
+ref table 'Produto exportado'
+ref table 'Ano da exportação'
+ref table Países
+ref table 'Comércio por produto'
+ref table 'Processos por UF'
+ref table 'Processos por município'
+ref table 'Recursos por região'
+ref table 'Totais de território e cobertura'
+ref table Medidas
+

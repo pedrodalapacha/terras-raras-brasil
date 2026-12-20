@@ -1,0 +1,52 @@
+/// Exportação de janeiro a novembro de cada ano, por produto e país de destino (Comex Stat/MDIC). Peso do produto, não do teor de terras raras.
+table 'Exportação por país'
+	lineageTag: e54d3ec1-942a-4aa8-8f45-cde651ac2bb1
+
+	column NCM
+		dataType: string
+		isHidden
+		lineageTag: 68509dc3-6a84-4cba-9e8a-952860999412
+		summarizeBy: none
+		sourceColumn: NCM
+
+	column Ano
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 80a0c452-30b2-4aca-9ffd-b7b73f03085c
+		summarizeBy: none
+		sourceColumn: Ano
+
+	column 'País de destino'
+		dataType: string
+		lineageTag: 0bc158d0-fcbe-4f00-9eea-b9b9cd9b7482
+		summarizeBy: none
+		sourceColumn: País de destino
+
+	column 'Valor FOB (US$)'
+		dataType: double
+		isHidden
+		lineageTag: f4e2a3b2-f78e-43b4-b5f9-33cc639f4b48
+		summarizeBy: none
+		sourceColumn: Valor FOB (US$)
+
+	column 'Peso líquido (kg)'
+		dataType: double
+		isHidden
+		lineageTag: b479fc5f-a203-4164-b1d6-bddda8c6cbf6
+		summarizeBy: none
+		sourceColumn: Peso líquido (kg)
+
+	partition 'Exportação por país' = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "c4_comex_mesmo_periodo_pais.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Nomes = Table.RenameColumns(Table.SelectColumns(Cabecalho, {"ncm", "ano", "country", "fob_usd", "kg"}), {{"ncm", "NCM"}, {"ano", "Ano"}, {"country", "País de destino"}, {"fob_usd", "Valor FOB (US$)"}, {"kg", "Peso líquido (kg)"}}),
+				    Tipos = Table.TransformColumnTypes(Nomes, {{"NCM", type text}, {"Ano", Int64.Type}, {"País de destino", type text}, {"Valor FOB (US$)", type number}, {"Peso líquido (kg)", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Exception
+

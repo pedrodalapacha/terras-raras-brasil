@@ -1,0 +1,11 @@
+mapa,processo,uf,motivo,territorio,tipo,resultado,medida,lat_centro,lon_centro
+01_873213-2006.png,873.213/2006,BA,coincidência sorteada (UC),ÁREA DE PROTEÇÃO AMBIENTAL CAMINHOS ECOLÓGICOS DA BOA ESPERANÇA,UC APA,COINCIDE com o território,"52,05 ha dentro do território (2,9% do processo)",-13.57732,-39.82678
+02_860496-2026.png,860.496/2026,GO,coincidência sorteada (quilombo),KALUNGA,Quilombo titulado,COINCIDE com o território,"1.985,28 ha dentro do território (100,0% do processo)",-13.58591,-47.33737
+03_871398-2012.png,871.398/2012,BA,coincidência sorteada (TI),Comexatibá,TI declarada,COINCIDE com o território,"369,12 ha dentro do território (79,3% do processo)",-17.16132,-39.20989
+04_832384-2024.png,832.384/2024,MG,perto do limite: entra menos de 50 m,PARQUE ESTADUAL SERRA DO BRIGADEIRO,UC proteção integral,não conta como coincidência: entra menos de 50 m (faixa até 5 km),"0,01 ha dentro do território (0,0% do processo)",-20.74107,-42.51863
+05_880077-2025.png,880.077/2025,AM,perto do limite: entra entre 50 e 100 m,PARQUE ESTADUAL SERRA DO ARACÁ,UC proteção integral,COINCIDE com o território,"11,40 ha dentro do território (0,8% do processo)",0.74733,-62.90272
+06_815166-2026.png,815.166/2026,SC,"até 5 km, sem encostar",RESERVA PARTICULAR DO PATRIMÔNIO NATURAL CAETEZAL,UC RPPN,faixa até 5 km,"distância 2,41 km (EPSG:5880); 2,41 km no elipsoide",-26.08337,-49.00468
+07_815212-2024.png,815.212/2024,SC,"até 5 km, sem encostar",PARQUE ESTADUAL DA SERRA DO TABULEIRO,UC proteção integral,faixa até 5 km,"distância 2,16 km (EPSG:5880); 2,16 km no elipsoide",-27.92259,-48.93861
+08_870037-2026.png,870.037/2026,BA,processo com mais de um polígono,ÁREA DE PROTEÇÃO AMBIENTAL CAMINHOS ECOLÓGICOS DA BOA ESPERANÇA,UC APA,COINCIDE com o território,"8,36 ha dentro do território (90,8% do processo)",-13.38562,-39.64351
+09_886103-2026.png,886.103/2026,RO,geometria corrigida,MONUMENTO NATURAL MORRO CHICO MENDES,UC proteção integral,faixa até 5 km,"distância 3,60 km (EPSG:5880); 3,60 km no elipsoide",-10.7785,-62.10997
+10_871879-2024.png,871.879/2024,BA,cruza dois biomas,,Bioma,Cerrado,"Cerrado 72,8% · Caatinga 27,2%",-13.73953,-42.45622
