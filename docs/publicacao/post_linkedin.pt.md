@@ -2,7 +2,7 @@ Quem controla as terras raras do Brasil e em que fase estão?
 
 Terras raras são elementos usados em ímãs de carros elétricos e turbinas eólicas. Montei um projeto de portfólio para responder isso com dados públicos. Três achados:
 
-1. Muita área, pouca mina. Há 4.382 processos ativos na Agência Nacional de Mineração, e só 28 são concessões de lavra. Mesmo essas ainda não são produção.
+1. Muita área, pouca mina. Há 4.382 processos ativos na Agência Nacional de Mineração, e só 28 são concessões de lavra. E ter concessão não significa estar produzindo.
 
 2. Na maior parte, não se sabe quem controla. A controladora é desconhecida em 70,4% dos processos de empresas. Pelo menos 27,7% têm controladora estrangeira confirmada.
 
