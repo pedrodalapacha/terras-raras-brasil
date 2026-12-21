@@ -1,8 +1,8 @@
 Who controls Brazil's rare earths, and at what stage are they?
 
-Rare earths are elements used in the magnets of electric cars and wind turbines. I looked for the answer in public data, as a portfolio project. Three findings:
+Rare earths are elements used in the magnets of electric cars and wind turbines. I built a portfolio project to answer this with public data. Three findings:
 
-1. Lots of claims, few mines. There are 4,382 active processes at Brazil's National Mining Agency, and only 28 are mining concessions. A concession is not production either.
+1. Lots of claims, few mines. There are 4,382 active processes at Brazil's National Mining Agency, and only 28 are mining concessions. Even those are not production yet.
 
 2. For most of them, we don't know who is in control. The parent company is unknown for 70.4% of company-held processes. At least 27.7% have a confirmed foreign parent.
 
