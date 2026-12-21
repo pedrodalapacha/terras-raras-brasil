@@ -125,6 +125,10 @@ No name, personal tax number or process number of any individual is published: o
 
 The news outlet Repórter Brasil published a [similar survey](https://reporterbrasil.org.br/2026/08/mineradoras-estrangeiras-detem-4-a-cada-10-projetos-terras-raras-no-brasil/) in 2026, with a different method and scope. This project does not claim to be the first: its contribution is an open method that anyone can repeat.
 
+## License
+
+The code and files in this repository are under the MIT license (file `LICENSE`). The original data come from public sources and follow each source's terms (see `docs/dicionario_dados.md`).
+
 ## Author
 
 Pedro Christo · [LinkedIn](https://www.linkedin.com/in/pedro-christo-reis-9001b62b4/) · [GitHub](https://github.com/pedrodalapacha)

@@ -125,6 +125,10 @@ Nenhum nome, CPF ou número de processo de pessoa física é publicado: só tota
 
 A Repórter Brasil publicou em 2026 um [levantamento semelhante](https://reporterbrasil.org.br/2026/08/mineradoras-estrangeiras-detem-4-a-cada-10-projetos-terras-raras-no-brasil/), com outro método e outro recorte. Este projeto não se apresenta como inédito: a contribuição é o método aberto, que qualquer pessoa pode refazer.
 
+## Licença
+
+O código e os arquivos deste repositório estão sob a licença MIT (arquivo `LICENSE`). Os dados originais vêm de fontes públicas e seguem as condições de cada fonte (veja `docs/dicionario_dados.md`).
+
 ## Autor
 
 Pedro Christo · [LinkedIn](https://www.linkedin.com/in/pedro-christo-reis-9001b62b4/) · [GitHub](https://github.com/pedrodalapacha)
